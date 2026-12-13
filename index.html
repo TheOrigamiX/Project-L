@@ -85,6 +85,19 @@ body.lock #intro{visibility:hidden}
 #lo2{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:10px;z-index:900;display:none;background:#ffffff14;border:1px solid #ffffff44;border-radius:999px;color:var(--mute);font:400 12px Mali,sans-serif;padding:6px 12px;min-height:32px;cursor:pointer;backdrop-filter:blur(4px)}
 body.gal.inn #lo2{display:block}
 .btn.ghost{background:none;color:var(--mute);border:1px solid #ffffff44}
+#ov{background:#070b1f99}
+#pn{background:none;border:0;box-shadow:none;text-shadow:0 0 6px #070b1f,0 1px 14px #070b1f}
+#pn .btn,#pn .in{text-shadow:none}
+.tp{display:grid;place-items:center;margin:0 auto 12px;height:92px;font-size:64px;line-height:1}
+.tp svg{width:84px;height:auto;animation:hb2 1.2s ease-in-out infinite;filter:drop-shadow(0 0 10px #ff2d55aa)}
+.tp img{width:92px;height:92px;object-fit:cover;border-radius:50%;border:2px solid #ffffff88;box-shadow:0 0 18px #b47bffaa}
+.mo{display:flex;gap:14px;justify-content:center;margin-top:22px}
+.mo button{background:none;border:1px solid #ffffff2e;border-radius:999px;color:var(--mute);font:400 12px Mali,sans-serif;padding:4px 12px;min-height:30px;opacity:.55;cursor:pointer;text-shadow:none}
+.cf .q{font-size:18px;margin-bottom:4px}
+.cf .qs{color:var(--mute);font-size:14px;margin-bottom:10px}
+.cf .row{display:flex;gap:12px;justify-content:center;align-items:center;min-height:80px;flex-wrap:wrap}
+.cf .row button{margin:0;transition:transform .9s ease,opacity .9s ease}
+.cf .row button.fade{transform:scale(.5);opacity:.22}
 @media(prefers-reduced-motion:reduce){#hb{animation:none}.eq i{animation:none}.stk.hs svg{animation:none}}
 </style>
 </head>
@@ -169,10 +182,13 @@ function mk(label,emoji,gif,fn){const el=document.createElement('button'),sm='<s
 function mkHeart(label,fn){const el=document.createElement('button'),sm=document.createElement('small');el.className='stk hs';el.setAttribute('aria-label',label);
  el.innerHTML='<svg viewBox="0 0 100 92" style="animation-delay:-'+(Math.random()*1.2).toFixed(2)+'s"><path d="M50 88C20 62 2 44 2 26 2 12 12 3 25 3c11 0 20 6 25 15C55 9 64 3 75 3c13 0 23 9 23 23 0 18-18 36-48 62z" fill="#ff2d55"/><path d="M22 14C14 16 9 23 10 31" stroke="#ffffff88" stroke-width="4" fill="none" stroke-linecap="round"/></svg>';
  sm.textContent=label;el.appendChild(sm);el.onclick=fn;return el}
-function spot(i){const a=i*2.39996+Math.random()*.3,r=3.2+Math.sqrt(i+1)*1.15+Math.random()*.7;return new THREE.Vector3(Math.cos(a)*r,(Math.random()-.5)*2.6,Math.sin(a)*r)}
+const PLC=[];
+function spot(){const n=PLC.length,R0=Math.min(9.5,5+Math.sqrt(n)*1.2);let best=null,bd=-1;
+ for(let k=0;k<60;k++){const a=Math.random()*6.2832,r=3.4+Math.sqrt(Math.random())*(R0-3.4),c=new THREE.Vector3(Math.cos(a)*r,(Math.random()-.5)*4.4,Math.sin(a)*r);let d=1e9;for(const q of PLC)d=Math.min(d,c.distanceTo(q));if(d>bd){bd=d;best=c}}
+ PLC.push(best);return best}
 const SL=CFG.length+MEM.length;
-CFG.forEach((s,i)=>{const el=mk(s.label,s.emoji,s.gif,()=>open(s.type));el.dataset.t=s.type;el.dataset.e=s.emoji;el.dataset.l=s.label;add(el,spot(i),i*.2,0)});
-MEM.forEach((m,j)=>add(mkHeart(m.label||'ความทรงจำ '+(j+1),()=>open('mem',m)),spot(CFG.length+j),(CFG.length+j)*.2,0));
+CFG.forEach((s,i)=>{const el=mk(s.label,s.emoji,s.gif,e=>open(s.type,0,e.currentTarget));el.dataset.t=s.type;el.dataset.e=s.emoji;el.dataset.l=s.label;add(el,spot(i),i*.2,0)});
+MEM.forEach((m,j)=>add(mkHeart(m.label||'ความทรงจำ '+(j+1),e=>open('mem',m,e.currentTarget)),spot(CFG.length+j),(CFG.length+j)*.2,0));
 ['รักนะ','คิดถึง','โบ๊ท ❤ โอปอ','2 เดือน','✦','เธอคือดาวของฉัน','♡','ตลอดไป'].forEach((t,i)=>{const el=document.createElement('span');el.className='chip';el.textContent=t;const a=Math.random()*6.283,r=2.8+Math.random()*4.5;add(el,new THREE.Vector3(Math.cos(a)*r,(Math.random()-.5)*5,Math.sin(a)*r),.4+i*.12,1)});
 const v=new THREE.Vector3();
 function place(it,e){v.copy(it.p).multiplyScalar(e);G.localToWorld(v);const d=v.distanceTo(cam.position);v.project(cam);const x=(v.x+1)/2*innerWidth,y=(1-v.y)/2*innerHeight,s=Math.max(.25,Math.min(1.4,17/d))*(.4+.6*e);
@@ -276,7 +292,8 @@ const pu=e=>{pt.delete(e.pointerId);pd=0};addEventListener('pointerup',pu);addEv
 $('zi').onclick=()=>{zt=clz(zt*.8)};$('zo').onclick=()=>{zt=clz(zt*1.25)};
 // modal
 let cl=null;
-function open(id,arg){$('pn').innerHTML='<button id="x" aria-label="ปิด">✕</button><div id="bd"></div>';V[id]($('bd'),arg);$('ov').classList.add('on');$('x').onclick=close}
+function topOf(s){if(!s)return'';let h='';if(s.classList.contains('hs')){const v=s.querySelector('svg');h=v?v.outerHTML:'💗'}else{const i=s.querySelector('img');h=i?'<img alt="" src="'+i.src+'">':(s.dataset.e||'✦')}return'<div class="tp">'+h+'</div>'}
+function open(id,arg,src){$('pn').innerHTML='<button id="x" aria-label="ปิด">✕</button>'+topOf(src)+'<div id="bd"></div>';V[id]($('bd'),arg);$('ov').classList.add('on');$('x').onclick=close}
 function close(){if(cl){cl();cl=null}$('ov').classList.remove('on')}
 $('ov').addEventListener('pointerdown',e=>{if(e.target===$('ov'))close()});
 // music (generated melody, swap for a real song later)
@@ -316,21 +333,54 @@ add(b){b.innerHTML='<h3>เพิ่มความทรงจำ</h3><input id
  $('fs').onclick=async()=>{const f=$('ff').files[0],tt=$('fy').value.trim();if(!tt&&!f){$('fm').textContent='ใส่รูปหรือข้อความอย่างน้อยหนึ่งอย่าง';return}
   $('fs').disabled=true;$('fm').textContent='กำลังบันทึก...';
   try{let path=null;if(f){const gif=f.type==='image/gif';if(gif&&f.size>5242880)throw new Error('GIF ใหญ่เกิน 5 MB');const blob=gif?f:await shrink(f),u=(await sb.auth.getUser()).data.user;path=u.id+'/'+Date.now()+(gif?'.gif':'.jpg');const up=await sb.storage.from('photos').upload(path,blob,{contentType:gif?'image/gif':'image/jpeg'});if(up.error)throw up.error}
-   const ins=await sb.from('memories').insert({title:$('ft').value.trim()||null,body:tt,image_path:path}).select('id,title,body,image_path').single();if(ins.error)throw ins.error;
+   const ins=await sb.from('memories').insert({title:$('ft').value.trim()||null,body:tt,image_path:path}).select('id,user_id,title,body,image_path').single();if(ins.error)throw ins.error;
    await pushMem(ins.data,true);$('fm').textContent='บันทึกแล้ว มีหัวใจดวงใหม่ลอยขึ้นมา ❤';$('ft').value=$('fy').value=$('ff').value='';$('fn').textContent=''}
   catch(e){$('fm').textContent='บันทึกไม่สำเร็จ: '+(e.message||e)}
   $('fs').disabled=false}},
-mem(b,m){b.innerHTML='<h3>'+(m.title||'ความทรงจำของเรา')+'</h3>'+(m.img?'<img class="mi" alt="" src="'+m.img+'">':'<div class="ph1">✦ ใส่รูปตรงนี้</div>');const p=document.createElement('p');p.style.cssText='margin-top:14px;white-space:pre-wrap';p.textContent=m.text;b.appendChild(p)},
+mem(b,m){b.innerHTML='<h3></h3>'+(m.img?'<img class="mi" alt="" src="'+m.img+'">':'<div class="ph1">✦ ใส่รูปตรงนี้</div>');b.firstChild.textContent=m.title||'ความทรงจำของเรา';const p=document.createElement('p');p.style.cssText='margin-top:14px;white-space:pre-wrap';p.textContent=m.text;b.appendChild(p);
+ if(sb&&m.id&&m.uid&&m.uid===ME){const o=document.createElement('div');o.className='mo';o.innerHTML='<button type="button" id="me">✎ แก้ไข</button><button type="button" id="md">🗑 ลบ</button>';b.appendChild(o);$('me').onclick=()=>memEdit(b,m);$('md').onclick=()=>memDel(b,m)}},
 fortune(b){b.innerHTML='<h3>คำทำนายความรัก</h3><p id="fr" style="min-height:5em;margin:12px 0;font-size:18px">แตะปุ่มเพื่อสุ่มคำทำนายจากดาว</p><button class="btn" id="fb">สุ่มเลย ✦</button>';$('fb').onclick=()=>{$('fr').textContent=FT[Math.random()*FT.length|0]}}
 };
+// ===== แก้ไข/ลบความทรงจำ (เฉพาะคนที่เพิ่ม) + ถามยืนยันหลายชั้น =====
+function conf(b,rs,yes,no){let i=0;(function show(){const r=rs[i];b.innerHTML='<div class="cf"><div class="q"></div><div class="qs"></div><div class="row"></div></div>';
+ b.querySelector('.q').textContent=r.q;b.querySelector('.qs').textContent=(i+1)+'/'+rs.length+(r.sub?' · '+r.sub:'');
+ const row=b.querySelector('.row'),Y=document.createElement('button'),N=document.createElement('button');Y.type=N.type='button';Y.textContent=r.y;N.textContent=r.n;
+ Y.className='btn ghost';N.className='btn';
+ if(r.m==='shrink')setTimeout(()=>Y.classList.add('fade'),rm?0:600);
+ if(r.m==='same'){Y.className=N.className='btn'}
+ Y.onclick=()=>{i++;if(i<rs.length)show();else yes()};N.onclick=no;
+ (r.m==='same'&&Math.random()<.5?[Y,N]:[N,Y]).forEach(x=>row.appendChild(x))})()}
+function memMsg(b,t,back){b.innerHTML='<p id="mm" style="margin:14px 0"></p>'+(back?'<button class="btn ghost" id="mb" type="button">กลับ</button>':'');$('mm').textContent=t;if(back)$('mb').onclick=back}
+function memDel(b,m){conf(b,[
+ {q:'ลบความทรงจำนี้จริงเหรอ?',y:'ลบ',n:'ไม่ลบ',m:'n'},
+ {q:'คิดดี ๆ อีกที ลบแล้วกู้คืนไม่ได้นะ',y:'ยังจะลบ',n:'เก็บไว้ก่อน',m:'shrink'},
+ {q:'ครั้งสุดท้ายแล้วนะ',sub:'ปุ่มหน้าตาเหมือนกัน อ่านดี ๆ',y:'ลบเลย',n:'ไม่ลบ',m:'same'}],
+ async()=>{memMsg(b,'กำลังลบ...');
+  try{const r=await sb.from('memories').delete().eq('id',m.id).select('id');if(r.error)throw r.error;if(!r.data||!r.data.length)throw new Error('ไม่มีสิทธิ์ลบ (ลบได้เฉพาะคนที่เพิ่ม)');
+   if(m.path)await sb.storage.from('photos').remove([m.path]);
+   const k=I.indexOf(m.it);if(k>=0)I.splice(k,1);if(m.el)m.el.remove();const j=MEM.indexOf(m);if(j>=0)MEM.splice(j,1);
+   memMsg(b,'ลบแล้ว');setTimeout(close,900)}
+  catch(e){memMsg(b,'ลบไม่สำเร็จ: '+(e.message||e),()=>V.mem(b,m))}},
+ ()=>V.mem(b,m))}
+function memEdit(b,m){conf(b,[
+ {q:'แก้จริงเหรอ?',y:'แก้',n:'ไม่แก้',m:'n'},
+ {q:'แน่ใจนะ ข้อความเดิมจะหายไป',y:'แก้เลย',n:'ไม่แก้',m:'shrink'}],
+ ()=>{b.innerHTML='<h3>แก้ไขความทรงจำ</h3><input id="et" class="in" maxlength="60" placeholder="หัวข้อ (ไม่ใส่ก็ได้)"><textarea id="ey" class="in" rows="5" maxlength="800"></textarea><button class="btn" id="es" type="button">บันทึก ❤</button><button class="btn ghost" id="ec" type="button" style="margin-left:8px">ยกเลิก</button><p id="em2" style="margin-top:8px"></p>';
+  $('et').value=m.raw||'';$('ey').value=m.text;$('ec').onclick=()=>V.mem(b,m);
+  $('es').onclick=async()=>{const t=$('et').value.trim(),y=$('ey').value.trim();if(!t&&!y&&!m.path){$('em2').textContent='ใส่หัวข้อหรือข้อความอย่างน้อยหนึ่งอย่าง';return}
+   $('es').disabled=true;$('em2').textContent='กำลังบันทึก...';
+   try{const r=await sb.from('memories').update({title:t||null,body:y}).eq('id',m.id).select('id');if(r.error)throw r.error;if(!r.data||!r.data.length)throw new Error('ไม่มีสิทธิ์แก้ (แก้ได้เฉพาะคนที่เพิ่ม)');
+    m.raw=t;m.title=t||'ความทรงจำ';m.text=y;const sm=m.el&&m.el.querySelector('small');if(sm)sm.textContent=m.title.slice(0,14);V.mem(b,m)}
+   catch(e){$('em2').textContent='บันทึกไม่สำเร็จ: '+(e.message||e);$('es').disabled=false}}},
+ ()=>V.mem(b,m))}
 // ===== ล็อกอิน + ความทรงจำจาก Supabase =====
-let sb=null;
+let sb=null,ME='';
 function shrink(f){return new Promise((ok,no)=>{const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const k=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(new Error('บีบรูปไม่ได้')),'image/jpeg',.82)};im.onerror=()=>no(new Error('เปิดรูปไม่ได้'));im.src=u})}
 async function pushMem(r,live){let img='';if(r.image_path){const g=await sb.storage.from('photos').createSignedUrl(r.image_path,21600);img=g.data?g.data.signedUrl:''}
- const m={img,title:r.title||'ความทรงจำ',text:r.body||''};MEM.push(m);
- const d=live?(performance.now()-t0-1500)/1000:(CFG.length+MEM.length)*.2;
- add(mkHeart(m.title.slice(0,14),()=>open('mem',m)),spot(CFG.length+MEM.length-1),d,0)}
-async function loadMem(){const r=await sb.from('memories').select('id,title,body,image_path').order('created_at');if(r.error||!r.data)return;await Promise.all(r.data.map(x=>pushMem(x)))}
+ const m={img,title:r.title||'ความทรงจำ',text:r.body||'',raw:r.title||'',id:r.id,uid:r.user_id,path:r.image_path};MEM.push(m);
+ const d=live?(performance.now()-t0-1500)/1000:(CFG.length+MEM.length)*.2,el=mkHeart(m.title.slice(0,14),e=>open('mem',m,e.currentTarget));
+ m.el=el;add(el,spot(),d,0);m.it=I[I.length-1]}
+async function loadMem(){const r=await sb.from('memories').select('id,user_id,title,body,image_path').order('created_at');if(r.error||!r.data)return;await Promise.all(r.data.map(x=>pushMem(x)))}
 const AU=new Audio();AU.loop=false;let songUrl='',PL=[],vi=0,Q=[],qi=-1,SH=false,RP=1;
 const fm=x=>isFinite(x)?Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0'):'0:00';
 function spUI(){const p=$('pp');if(!p)return;const cu=PL.concat(SPOTIFY.map(x=>({sp:x.url})))[vi],t=Q[qi]||(cu&&cu.tracks&&cu.tracks[0]);p.textContent=AU.paused?'▶':'⏸';
@@ -358,7 +408,7 @@ async function loadStickers(){const l=await sb.storage.from('photos').list('stic
 async function loadLetter(){const c=await sb.from('site_content').select('value').eq('key','letter').maybeSingle();if(c.data)LT=c.data.value}
 const em=u=>u.trim().toLowerCase().replace(/[^a-z0-9._-]/g,'')+'@example.com';
 function am(t){$('am').textContent=t||''}
-async function afterLogin(){$('auth').style.display='none';document.body.classList.remove('lock');document.body.classList.add('inn');await Promise.all([loadStickers(),loadLetter(),loadSong()]);await loadMem()}
+async function afterLogin(){$('auth').style.display='none';try{ME=(await sb.auth.getUser()).data.user.id}catch(e){}document.body.classList.remove('lock');document.body.classList.add('inn');await Promise.all([loadStickers(),loadLetter(),loadSong()]);await loadMem()}
 if(SB.url&&window.supabase){document.body.classList.add('lock');sb=supabase.createClient(SB.url,SB.key);$('lo2').onclick=()=>sb.auth.signOut().then(()=>location.reload());
  sb.auth.getSession().then(({data})=>{if(data.session)afterLogin();else $('auth').style.display='grid'});
  $('lg').onclick=async()=>{am('กำลังเข้าสู่ระบบ...');const r=await sb.auth.signInWithPassword({email:em($('ae').value),password:$('ap').value});if(r.error)am('เข้าไม่ได้: '+r.error.message);else afterLogin()};
