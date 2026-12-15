@@ -124,19 +124,19 @@ body.gal.unl #sw{display:block}
 <canvas id="gl"></canvas>
 <div id="intro">
   <h1 class="ttl">Happy Anniversary💐</h1>
-  <p>โบ๊ท &amp; โอปอ · 15 กันยายน 2569</p>
-  <button id="hb" type="button" aria-label="กดหัวใจค้างไว้">
+  <p> · 15 กันยายน 2569</p>
+  <button id="hb" type="button" aria-label="กดหัวใจค้างไว้นะครับ อย่าปล่อยน้าา">
     <svg viewBox="0 0 100 92"><defs><clipPath id="cp"><rect id="fill" x="0" y="90" width="100" height="92"/></clipPath></defs>
     <path d="M50 88C20 62 2 44 2 26 2 12 12 3 25 3c11 0 20 6 25 15C55 9 64 3 75 3c13 0 23 9 23 23 0 18-18 36-48 62z" fill="#ff7fa6" clip-path="url(#cp)"/>
     <path d="M50 88C20 62 2 44 2 26 2 12 12 3 25 3c11 0 20 6 25 15C55 9 64 3 75 3c13 0 23 9 23 23 0 18-18 36-48 62z" fill="none" stroke="#ff9db8" stroke-width="3"/></svg>
   </button>
-  <p id="ihp">กดหัวใจค้างไว้</p>
+  <p id="ihp">กดหัวใจค้างไว้นะครับ อย่าปล่อยน้าา</p>
 </div>
 <div id="auth"><div class="panel"><h3>เฉพาะคนสำคัญ</h3><input id="ae" class="in" type="text" placeholder="ชื่อผู้ใช้" autocomplete="username" autocapitalize="none" spellcheck="false"><input id="ap" class="in" type="password" placeholder="รหัสผ่าน" autocomplete="current-password"><button class="btn" id="lg" type="button">เข้าสู่ระบบ</button><p id="am" style="margin-top:10px;font-size:14px"></p></div></div>
 <div id="hint">ลากเพื่อหมุน · บีบหรือเลื่อนล้อเพื่อซูม · แตะสติกเกอร์เพื่อเปิด</div>
 <button id="lo2" type="button">ออกจากระบบ</button>
 <div id="zb"><button id="zi" type="button" aria-label="ซูมเข้า">＋</button><button id="zo" type="button" aria-label="ซูมออก">－</button></div>
-<div id="flash"></div><button id="sw" type="button"></button><div id="m3a">3</div><div id="m3b">ครบ 3 เดือนแล้ว</div><div id="m3c">ยินดีต้อนรับสู่สวนของเรา 🌸</div>
+<div id="flash"></div><button id="sw" type="button"></button><div id="m3a">3</div><div id="m3b">ครบ 3 เดือนแล้ว</div><div id="m3c">ยินดีต้อนรับสู่สวนของเรานะครับ 🌸</div>
 <div id="ov"><div class="panel" id="pn"></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -208,7 +208,7 @@ function spot(){const n=PLC.length,R0=Math.min(9.5,5+Math.sqrt(n)*1.2);let best=
 const SL=CFG.length+MEM.length;
 CFG.forEach((s,i)=>{const el=mk(s.label,s.emoji,s.gif,e=>open(s.type,0,e.currentTarget));el.dataset.t=s.type;el.dataset.e=s.emoji;el.dataset.l=s.label;add(el,spot(i),i*.2,0)});
 MEM.forEach((m,j)=>add(mkHeart(m.label||'ความทรงจำ '+(j+1),e=>open('mem',m,e.currentTarget)),spot(CFG.length+j),(CFG.length+j)*.2,0));
-['รักนะ','คิดถึง','โบ๊ท ❤ โอปอ','2 เดือน','✦','เธอคือดาวของฉัน','♡','ตลอดไป'].forEach((t,i)=>{const el=document.createElement('span');el.className='chip';el.textContent=t;const a=Math.random()*6.283,r=2.8+Math.random()*4.5;add(el,new THREE.Vector3(Math.cos(a)*r,(Math.random()-.5)*5,Math.sin(a)*r),.4+i*.12,1)});
+['รักนะคร้าบบ','คิดถึงน้าา','โบ๊ท ❤ โอปอ','2 เดือน','✦','เธอคือดาวของเค้า','♡','ตลอดไป'].forEach((t,i)=>{const el=document.createElement('span');el.className='chip';el.textContent=t;const a=Math.random()*6.283,r=2.8+Math.random()*4.5;add(el,new THREE.Vector3(Math.cos(a)*r,(Math.random()-.5)*5,Math.sin(a)*r),.4+i*.12,1)});
 const v=new THREE.Vector3();
 function place(it,e){v.copy(it.p).multiplyScalar(e);G.localToWorld(v);const d=v.distanceTo(cam.position);v.project(cam);const x=(v.x+1)/2*innerWidth,y=(1-v.y)/2*innerHeight,s=Math.max(.25,Math.min(1.4,17/d))*(.4+.6*e);
  it.el.style.transform='translate('+x+'px,'+y+'px)'+(it.chip?' translate(-50%,-50%)':'')+' scale('+s+')';it.el.style.opacity=v.z<1?e:0;it.el.style.zIndex=2+Math.round((1-v.z)*500)}
@@ -331,7 +331,7 @@ function m3f(now,dt,t){const u=now-t3,bump=clp(u,0,2600)*(1-clp(u,6000,9000));
 addEventListener('pointerdown',()=>{if(ph==='m3'){const n=performance.now(),u=n-t3;t3=n-(u<5900?5900:T3)}});
 // ===== จบเดือนที่ 3 =====
 // state + input
-const DT=[.3,.58,.82],DS=[.55,1.5],DM=['อ๊ะ ไม่ให้กดหรอก 😜','ช้าไปนะ หนีแล้ว 💨','โอเค ๆ ยอมแล้ว กดให้สุดเลย 😤'];let dg=0;
+const DT=[.3,.58,.82],DS=[.55,1.5],DM=['อ๊ะ ไม่ให้กดหรอกนะครับ😜','ช้าไปนะ หนีแล้ว','โอเคครับๆ ยอมแล้วๆ กดเลยครับ😅'];let dg=0;
 function dodge(){const k=dg++;hs=0;hpr*=.75;const last=k>=DT.length-1,hb0=$('hb');hb0.style.transition='translate .45s cubic-bezier(.3,1.6,.5,1),scale .45s ease';
  hb0.style.translate=last?'0px 0px':((Math.random()<.5?-1:1)*(.1+Math.random()*.18)*innerWidth)+'px '+((Math.random()-.5)*.3*innerHeight)+'px';hb0.style.scale=last?1:DS[k];$('ihp').textContent=DM[k]}
 let ph='intro',t0=0,hs=0,hpr=0,yaw=0,pit=.85,vy=0,dr=false,lx=0,ly=0;
@@ -378,9 +378,9 @@ function toggle(){if(songUrl){if(AU.paused){if(!AU.src)AU.src=songUrl;AU.play().
 let LT='',LT3='';
 const FT=['เร็วๆ นี้ จะมีมื้ออร่อยที่ได้กินด้วยกัน','ดาวบอกว่า วันนี้ควรบอกรักกัน','มีเซอร์ไพรส์ตัวเล็กๆ กำลังเดินทางมา','ปีหน้า เรายังอยู่ด้วยกัน ดาวยืนยัน','สัปดาห์นี้ ควรมีกอดอย่างน้อยสามครั้ง','ใครยิ้มก่อน คนนั้นแพ้ แต่ได้ที่เหลือทั้งหมด'];
 const V={
-gate(b){const HS=['รหัสเป็นภาษาอังกฤษปนตัวเลขนะ ไม่ต้องพิมพ์ใหญ่ก็ได้ 😏','นับดูสิ เรามีกันมากี่เดือนแล้วน้า... ตอนนี้ครบเดือนที่เท่าไหร่ 🤭','ไม่ใช่ 2 months นะจ๊ะ อันนั้นผ่านไปแล้ว 😜','จะเว้นวรรคตรงกลางหรือไม่เว้นก็ได้ ไม่ใจร้ายขนาดนั้นหรอก 😘'],BAD=['ผิดจ้า ลองใหม่อีกที ❤','ใกล้แล้วมั้ง... หรือยังไกลอยู่ 🙈','ดาวหัวเราะแล้วนะ ลองอีกที ✨'];let hi=0,bi=0;
- b.innerHTML='<div class="gt"><h3>ดาวที่ซ่อนอยู่</h3><p>เธอหาเจอจนได้ งั้นบอกรหัสมาสิ</p><input id="gc" class="in" maxlength="20" placeholder="รหัส" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="btn" id="gg" type="button">ปลดล็อก ✦</button><button class="btn ghost" id="gh" type="button" style="margin-left:8px">ใบ้หน่อย</button><p id="gm2" style="margin-top:10px;color:var(--mute);min-height:3em"></p></div>';
- const go=()=>{const v=$('gc').value.toLowerCase().replace(/\s+/g,'');if(v==='3months'||v==='3month'){try{localStorage.setItem('l3','1')}catch(e){}UNL=true;$('gm2').textContent='ถูกต้อง! เตรียมตัวนะ ✨';setTimeout(()=>{close();unlockUI();goM3()},700)}else{$('gm2').textContent=BAD[bi++%BAD.length]}};
+gate(b){const HS=['รหัสเป็นภาษาอังกฤษปนตัวเลขนะ ไม่ต้องพิมพ์ใหญ่ก็ได้ครับ','นับดูสิครับ เรามีกันมากี่เดือนแล้วน้า... ตอนนี้ครบเดือนที่เท่าไหร่ 🤭','ไม่ใช่ 2 months นะครับ อันนั้นผ่านไปแล้วครับ','จะเว้นวรรคตรงกลางหรือไม่เว้นก็ได้ครับ ไม่ใจร้ายขนาดนั้นหรอก'],BAD=['ผิดนะครับ ลองใหม่อีกทีสิครับ ❤','ใกล้แล้วมั้ง... หรือยังไกลอยู่','ยอมแพ้แล้วหรือยังครับ งั้นก็ลองอีกทีสิครับ ✨'];let hi=0,bi=0;
+ b.innerHTML='<div class="gt"><h3>ดาวที่ซ่อนอยู่</h3><p>หาเจอจนได้สินะครับ งั้นก็บอกรหัสมาสิครับ</p><input id="gc" class="in" maxlength="20" placeholder="รหัส" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="btn" id="gg" type="button">ปลดล็อก ✦</button><button class="btn ghost" id="gh" type="button" style="margin-left:8px">ใบ้หน่อย</button><p id="gm2" style="margin-top:10px;color:var(--mute);min-height:3em"></p></div>';
+ const go=()=>{const v=$('gc').value.toLowerCase().replace(/\s+/g,'');if(v==='3months'||v==='3month'){try{localStorage.setItem('l3','1')}catch(e){}UNL=true;$('gm2').textContent='ถูกต้องนะครับ! เตรียมตัวนะ ✨';setTimeout(()=>{close();unlockUI();goM3()},700)}else{$('gm2').textContent=BAD[bi++%BAD.length]}};
  $('gg').onclick=go;$('gc').onkeydown=e=>{if(e.key==='Enter')go()};$('gh').onclick=()=>{$('gm2').textContent=HS[hi++%HS.length]}},
 letter(b){b.innerHTML='<h3>จดหมายถึงโอปอ</h3><p id="ty"></p>'+(sb?'<button class="btn ghost" id="le" type="button" style="margin-top:14px">✎ แก้ไขจดหมาย</button>':'');let i=0,tm;const T=(mo3?LT3:LT)||'ยังไม่มีจดหมาย กดแก้ไขจดหมายเพื่อเขียน';(function n(){$('ty').textContent=T.slice(0,++i);if(i<T.length)tm=setTimeout(n,rm?0:50)})();cl=()=>clearTimeout(tm);
  if(sb)$('le').onclick=()=>{clearTimeout(tm);b.innerHTML='<h3>แก้ไขจดหมาย</h3><textarea id="lt" class="in" rows="12" maxlength="4000"></textarea><button class="btn" id="ls" type="button">บันทึก</button><p id="lm" style="margin-top:8px"></p>';$('lt').value=mo3?LT3:LT;
