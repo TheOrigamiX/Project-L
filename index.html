@@ -103,7 +103,8 @@ body.m3{background:linear-gradient(180deg,#0a1e46 0%,#1d4f7c 42%,#d98aa0 78%,#ff
 .sk3 i{display:block;font-style:normal;font-size:14px;line-height:44px;opacity:.3;animation:tw 2.4s ease-in-out infinite alternate}
 @keyframes tw{to{opacity:.6}}
 body.gal .sk3{pointer-events:auto}
-body.m3 .sk3{display:none}
+#rpl{position:fixed;top:calc(48px + env(safe-area-inset-top,0px));left:10px;z-index:900;display:none;background:#ffffff14;border:1px solid #ffffff44;border-radius:999px;color:var(--mute);font:400 12px Mali,sans-serif;padding:6px 12px;min-height:32px;cursor:pointer;backdrop-filter:blur(4px)}
+body.gal.unl #rpl{display:block}
 #sw{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:10px;z-index:900;display:none;background:#ffffff14;border:1px solid #ffffff44;border-radius:999px;color:var(--mute);font:400 12px Mali,sans-serif;padding:6px 12px;min-height:32px;cursor:pointer;backdrop-filter:blur(4px)}
 body.gal.unl #sw{display:block}
 #m3a,#m3b,#m3c{position:fixed;left:0;right:0;text-align:center;pointer-events:none;z-index:1800;opacity:0}
@@ -117,6 +118,15 @@ body.gal.unl #sw{display:block}
 @keyframes mb{0%,34%{opacity:0;transform:translateY(14px)}40%,52%{opacity:1;transform:none}58%,100%{opacity:0}}
 @keyframes mc{0%,74%{opacity:0;transform:translateY(14px)}80%,94%{opacity:1;transform:none}100%{opacity:0}}
 .gt p{margin:6px 0 14px}.gt .in{text-align:center}
+.gp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.pt{position:relative;aspect-ratio:1;border-radius:18px;border:1px solid #ffffff44;background:#6b4a2a66;font-size:38px;cursor:pointer;color:var(--moon);padding:0;text-shadow:none;transition:transform .2s,background .3s}
+.pt:active{transform:scale(.94)}.pt.gr{background:#2f7ea266}
+.pt .bee{position:absolute;top:2px;right:6px;font-size:28px;animation:bz .5s ease-in-out infinite alternate}
+@keyframes bz{to{transform:translate(-6px,4px) rotate(-12deg)}}
+#sc{white-space:pre-line}
+.g3{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.cd{aspect-ratio:1;border-radius:14px;border:1px solid #ffffff44;background:#ffffff14;font-size:30px;cursor:pointer;color:var(--moon);text-shadow:none;padding:0;transition:transform .25s,background .25s}
+.cd.on{background:#ffffff2e;transform:scale(1.05)}.cd.ok{background:#8affc122;opacity:.6}
 @media(prefers-reduced-motion:reduce){#hb{animation:none}.eq i{animation:none}.stk.hs svg{animation:none}}
 </style>
 </head>
@@ -136,7 +146,7 @@ body.gal.unl #sw{display:block}
 <div id="hint">ลากเพื่อหมุน · บีบหรือเลื่อนล้อเพื่อซูม · แตะสติกเกอร์เพื่อเปิด</div>
 <button id="lo2" type="button">ออกจากระบบ</button>
 <div id="zb"><button id="zi" type="button" aria-label="ซูมเข้า">＋</button><button id="zo" type="button" aria-label="ซูมออก">－</button></div>
-<div id="flash"></div><button id="sw" type="button"></button><div id="m3a">3</div><div id="m3b">ครบ 3 เดือนแล้ว</div><div id="m3c">ยินดีต้อนรับสู่สวนของเรานะครับ 🌸</div>
+<div id="flash"></div><button id="sw" type="button"></button><button id="rpl" type="button">▶ ดูแอนิเมชันเดือนที่ 3</button><div id="m3a">3</div><div id="m3b">ครบ 3 เดือนแล้ว</div><div id="m3c">ยินดีต้อนรับสู่สวนของเรานะครับ 🌸</div>
 <div id="ov"><div class="panel" id="pn"></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -303,18 +313,19 @@ const PT=pts(ptp,ptk,.22,.9);PT.visible=false;PT.frustumCulled=false;G.add(PT);
 function gdn(dt,t){if(!mo3)return;FB.forEach((b,i)=>ffp.set([b.x+Math.sin(t*.6+b.p)*.6,b.y+Math.sin(t*.9+b.p*2)*.4,b.z+Math.cos(t*.5+b.p)*.6],i*3));FF.geometry.attributes.position.needsUpdate=true;FF.material.opacity=.65+.35*Math.sin(t*2);
  PB.forEach((b,i)=>{b.y-=b.s*dt;b.x+=Math.sin(t+b.p)*.25*dt;if(b.y<GY){b.y=GY+7+Math.random()*2}ptp.set([b.x,b.y,b.z],i*3)});PT.geometry.attributes.position.needsUpdate=true}
 // secret star: อยู่ในฉากที่หมุนได้ (หายไปในเดือนที่ 3)
-const sk3=document.createElement('button');sk3.className='sk3';sk3.type='button';sk3.setAttribute('aria-label','ดาวที่ซ่อนอยู่');sk3.innerHTML='<i>✦</i>';sk3.onclick=()=>open('gate',0,sk3);add(sk3,spot(),1.3,0);
+const sk3=document.createElement('button');sk3.className='sk3';sk3.type='button';sk3.setAttribute('aria-label','ดาวที่ซ่อนอยู่');sk3.innerHTML='<i>✦</i>';sk3.onclick=()=>open(UNL?'portal':'gate',0,sk3);add(sk3,spot(),1.3,0);
 function applyTheme(n){mo3=n===3;document.body.classList.toggle('m3',mo3);
  [disc,acc,halo,hole].forEach(o=>{o.visible=!mo3});rose.visible=!mo3&&tb>0;GD.visible=FF.visible=PT.visible=mo3;stars.material.opacity=mo3?.35:.95;if(mo3)pit=Math.min(1.35,Math.max(.25,pit));
  I.forEach(it=>{if(it.chip&&(it.el.textContent==='2 เดือน'||it.el.textContent==='3 เดือน'))it.el.textContent=mo3?'3 เดือน':'2 เดือน'});
  MEM.forEach(m=>{if(m.el)m.el.style.display=m.mo===(mo3?3:2)?'':'none'});
- $('sw').textContent=mo3?'⇄ ไปเดือนที่ 2':'⇄ ไปเดือนที่ 3 ✦'}
+ $('sw').textContent=mo3?'⇄ ไปเดือนที่ 2':'⇄ ไปเดือนที่ 3 ✦';
+ try{AU.pause();if(mus&&mus!==1)clearInterval(mus);mus=null;Q=[];qi=-1;vi=0;PL=PLS[mo3?3:2]||[];applyGifs()}catch(e){}}
 function unlockUI(){document.body.classList.add('unl');$('sw').textContent=mo3?'⇄ ไปเดือนที่ 2':'⇄ ไปเดือนที่ 3 ✦'}
 if(UNL)unlockUI();
 function quickSwap(n){if(ph!=='gal')return;const f=$('flash');f.classList.remove('on');void f.offsetWidth;f.classList.add('on');setTimeout(()=>applyTheme(n),500)}
-$('sw').onclick=()=>quickSwap(mo3?2:3);
-function goM3(){if(ph!=='gal'||mo3)return;if(rm){applyTheme(3);return}
- ph='m3';t3=performance.now();f3=0;document.body.classList.remove('gal');FL.forEach(f=>{f.pv.visible=false});$('hint').textContent='แตะเพื่อข้ามอนิเมชัน';$('hint').style.opacity=.7;
+$('sw').onclick=()=>{if(mo3)quickSwap(2);else goM3()};$('rpl').onclick=()=>goM3();
+function goM3(){if(ph!=='gal')return;if(rm){applyTheme(3);return}
+ ph='m3';t3=performance.now();f3=0;document.body.classList.remove('gal');FL.forEach(f=>{f.pv.visible=false});$('hint').textContent='แตะเพื่อข้ามได้นะครับ';$('hint').style.opacity=.7;
  for(let i=0;i<TN;i++){const h=[.93,.97,.12,.33][i%4]+Math.random()*.03;cc.setHSL(h,.85,.68);tk.set([cc.r,cc.g,cc.b],i*3)}tun.geometry.attributes.color.needsUpdate=true;TF.forEach(f=>{f.visible=false});
  for(const id of['m3a','m3b','m3c']){const e=$(id);e.classList.remove('on');void e.offsetWidth;e.classList.add('on')}}
 function m3e(it){const u=performance.now()-t3,d=Math.min(it.d,3)*350;return u<5000?1-eo(clp(u,0,2500)):eo(clp(u,7000+d,9000+d))}
@@ -339,9 +350,9 @@ const hb=$('hb');
 hb.addEventListener('pointerdown',e=>{e.preventDefault();if(ph==='intro')hs=performance.now()});
 hb.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();start()}});
 addEventListener('pointerup',()=>{hs=0;dr=false});addEventListener('pointercancel',()=>{hs=0;dr=false});
-addEventListener('pointerdown',e=>{if(ph!=='gal'||e.target.closest('.stk,#ov,#zb,#lo2,#sw,.sk3'))return;dr=true;lx=e.clientX;ly=e.clientY});
+addEventListener('pointerdown',e=>{if(ph!=='gal'||e.target.closest('.stk,#ov,#zb,#lo2,#sw,#rpl,.sk3'))return;dr=true;lx=e.clientX;ly=e.clientY});
 addEventListener('pointermove',e=>{if(!dr)return;const dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;yaw+=dx*.006;pit=Math.max(mo3?.25:-1.4,Math.min(mo3?1.35:1.4,pit+dy*.006));vy=dx*.36});
-function start(){if(ph!=='intro')return;ph='warp';t0=performance.now();hs=0;hpr=0;ex=false;cam.position.x=cam.position.y=0;$('intro').classList.add('off');G.visible=true;stars.visible=rm;if(!rm){tun.visible=true;$('hint').textContent='แตะเพื่อข้ามอนิเมชัน';$('hint').style.opacity=.7}}
+function start(){if(ph!=='intro')return;ph='warp';t0=performance.now();hs=0;hpr=0;ex=false;cam.position.x=cam.position.y=0;$('intro').classList.add('off');G.visible=true;stars.visible=rm;if(!rm){tun.visible=true;$('hint').textContent='แตะเพื่อข้ามได้นะครับ';$('hint').style.opacity=.7}}
 addEventListener('pointerdown',()=>{if(ph==='warp'){const n=performance.now();t0=n-(n-t0<TEX?TEX:WT)}});
 let last=0;
 function frame(now){const dt=Math.min(.05,(now-last)/1000||0),t=now/1000;last=now;zc+=(zt-zc)*Math.min(1,dt*8);cam.position.z=bz*zc;
@@ -376,8 +387,10 @@ let au,mus=null,stp=0;const CH=[[261.6,329.6,392,523.3],[196,246.9,293.7,392],[2
 function note(f,t,d,vl){const o=au.createOscillator(),g=au.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vl,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(au.destination);o.start(t);o.stop(t+d)}
 function toggle(){if(songUrl){if(AU.paused){if(!AU.src)AU.src=songUrl;AU.play().catch(()=>{});mus=1}else{AU.pause();mus=null}return}if(mus){clearInterval(mus);mus=null;return}au=au||new(window.AudioContext||window.webkitAudioContext)();au.resume();mus=setInterval(()=>{const c=CH[(stp>>3)%4],t=au.currentTime;note(c[stp%4],t,1.2,.12);if(stp%8===0)note(c[0]/2,t,3.2,.1);stp++},420)}
 let LT='',LT3='';
-const FT=['เร็วๆ นี้ จะมีมื้ออร่อยที่ได้กินด้วยกัน','ดาวบอกว่า วันนี้ควรบอกรักกัน','มีเซอร์ไพรส์ตัวเล็กๆ กำลังเดินทางมา','ปีหน้า เรายังอยู่ด้วยกัน ดาวยืนยัน','สัปดาห์นี้ ควรมีกอดอย่างน้อยสามครั้ง','ใครยิ้มก่อน คนนั้นแพ้ แต่ได้ที่เหลือทั้งหมด'];
+const FT3=['วันนี้มีดอกไม้ดอกใหม่บานเพราะเธอครับ','ผีเสื้อบอกว่ารอยยิ้มของเธอสวยที่สุดในสวนเลยนะครับ','เดือนหน้าสวนของเราจะสวยกว่าเดิมแน่ๆ ครับ','ควรจูงมือกันเดินเล่นอย่างน้อยหนึ่งรอบนะครับ','น้ำรดต้นไม้ น้ำใจรดความรัก ทำบ่อยๆ แล้วจะบานเองครับ','ดอกไม้ทั้งสวนก็ไม่หอมเท่าโอปอเลยครับ'],FT=['เร็วๆ นี้ จะมีมื้ออร่อยที่ได้กินด้วยกัน','ดาวบอกว่า วันนี้ควรบอกรักกัน','มีเซอร์ไพรส์ตัวเล็กๆ กำลังเดินทางมา','ปีหน้า เรายังอยู่ด้วยกัน ดาวยืนยัน','สัปดาห์นี้ ควรมีกอดอย่างน้อยสามครั้ง','ใครยิ้มก่อน คนนั้นแพ้ แต่ได้ที่เหลือทั้งหมด'];
 const V={
+portal(b){b.innerHTML='<div class="gt"><h3>ประตูดาว ✦</h3><p>ปลดล็อกแล้วนะครับ เลือกได้เลย</p><button class="btn" id="p1" type="button">▶ ดูแอนิเมชันเดือนที่ 3</button><br><button class="btn ghost" id="p2" type="button"></button></div>';
+ $('p2').textContent=mo3?'⇄ ไปเดือนที่ 2':'⇄ ไปเดือนที่ 3 (ข้ามแอนิเมชัน)';$('p1').onclick=()=>{close();goM3()};$('p2').onclick=()=>{close();quickSwap(mo3?2:3)}},
 gate(b){const HS=['รหัสเป็นภาษาอังกฤษปนตัวเลขนะ ไม่ต้องพิมพ์ใหญ่ก็ได้ครับ','นับดูสิครับ เรามีกันมากี่เดือนแล้วน้า... ตอนนี้ครบเดือนที่เท่าไหร่ 🤭','ไม่ใช่ 2 months นะครับ อันนั้นผ่านไปแล้วครับ','จะเว้นวรรคตรงกลางหรือไม่เว้นก็ได้ครับ ไม่ใจร้ายขนาดนั้นหรอก'],BAD=['ผิดนะครับ ลองใหม่อีกทีสิครับ ❤','ใกล้แล้วมั้ง... หรือยังไกลอยู่','ยอมแพ้แล้วหรือยังครับ งั้นก็ลองอีกทีสิครับ ✨'];let hi=0,bi=0;
  b.innerHTML='<div class="gt"><h3>ดาวที่ซ่อนอยู่</h3><p>หาเจอจนได้สินะครับ งั้นก็บอกรหัสมาสิครับ</p><input id="gc" class="in" maxlength="20" placeholder="รหัส" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="btn" id="gg" type="button">ปลดล็อก ✦</button><button class="btn ghost" id="gh" type="button" style="margin-left:8px">ใบ้หน่อย</button><p id="gm2" style="margin-top:10px;color:var(--mute);min-height:3em"></p></div>';
  const go=()=>{const v=$('gc').value.toLowerCase().replace(/\s+/g,'');if(v==='3months'||v==='3month'){try{localStorage.setItem('l3','1')}catch(e){}UNL=true;$('gm2').textContent='ถูกต้องนะครับ! เตรียมตัวนะ ✨';setTimeout(()=>{close();unlockUI();goM3()},700)}else{$('gm2').textContent=BAD[bi++%BAD.length]}};
@@ -385,9 +398,26 @@ gate(b){const HS=['รหัสเป็นภาษาอังกฤษปน�
 letter(b){b.innerHTML='<h3>จดหมายถึงโอปอ</h3><p id="ty"></p>'+(sb?'<button class="btn ghost" id="le" type="button" style="margin-top:14px">✎ แก้ไขจดหมาย</button>':'');let i=0,tm;const T=(mo3?LT3:LT)||'ยังไม่มีจดหมาย กดแก้ไขจดหมายเพื่อเขียน';(function n(){$('ty').textContent=T.slice(0,++i);if(i<T.length)tm=setTimeout(n,rm?0:50)})();cl=()=>clearTimeout(tm);
  if(sb)$('le').onclick=()=>{clearTimeout(tm);b.innerHTML='<h3>แก้ไขจดหมาย</h3><textarea id="lt" class="in" rows="12" maxlength="4000"></textarea><button class="btn" id="ls" type="button">บันทึก</button><p id="lm" style="margin-top:8px"></p>';$('lt').value=mo3?LT3:LT;
   $('ls').onclick=async()=>{$('lm').textContent='กำลังบันทึก...';const r=await sb.from('site_content').upsert({key:mo3?'letter3':'letter',value:$('lt').value});if(r.error)$('lm').textContent='บันทึกไม่สำเร็จ: '+r.error.message;else{if(mo3)LT3=$('lt').value;else LT=$('lt').value;$('lm').textContent='บันทึกแล้ว ❤'}}}},
-time(b){b.innerHTML='<h3>เราอยู่ด้วยกันมา</h3><div class="clk"><div><b class="big" id="d">0</b><span>วัน</span></div><div><b class="big" id="h">0</b><span>ชั่วโมง</span></div><div><b class="big" id="m">0</b><span>นาที</span></div><div><b class="big" id="s">0</b><span>วินาที</span></div></div><p style="margin-top:16px;color:var(--mute)">ตั้งแต่ 15 กันยายน 2569</p>'+(mo3?'':'<p style="margin-top:14px;font-size:14px;color:var(--mute)">ว่าแต่... มีดาวดวงหนึ่งหรี่จนเกือบมองไม่เห็น แอบลอยอยู่ในกาแล็กซี่ ลองหมุนหาดูสิ หาเจอไหมเอ่ย 🤭</p>');
+time(b){b.innerHTML='<h3>เราอยู่ด้วยกันมา</h3><div class="clk"><div><b class="big" id="d">0</b><span>วัน</span></div><div><b class="big" id="h">0</b><span>ชั่วโมง</span></div><div><b class="big" id="m">0</b><span>นาที</span></div><div><b class="big" id="s">0</b><span>วินาที</span></div></div><p style="margin-top:16px;color:var(--mute)">ตั้งแต่ 15 กันยายน 2569</p>'+(mo3?'':'<p style="margin-top:14px;font-size:14px;color:var(--mute)">ว่าแต่... มีดาวดวงหนึ่งหรี่จนเกือบมองไม่เห็นนะครับ แอบลอยอยู่ในกาแล็กซี่ ลองหมุนหาดูน้าา หาเจอไหมเอ่ย 🤭</p>');
  const u=()=>{const t=Math.max(0,Date.now()-S);$('d').textContent=Math.floor(t/864e5);$('h').textContent=Math.floor(t/36e5)%24;$('m').textContent=Math.floor(t/6e4)%60;$('s').textContent=Math.floor(t/1e3)%60};u();const iv=setInterval(u,1000);cl=()=>clearInterval(iv)},
-music(b){const TB=PL.concat(SPOTIFY.map(x=>({name:'Spotify · '+x.name,sp:x.url})));
+music(b){V.music0(b);if(sb&&!b.querySelector('#sa')){const x=document.createElement('button');x.id='sa';x.type='button';x.className='btn ghost';x.style.marginTop='14px';x.textContent='➕ เพิ่มเพลงใหม่';x.onclick=()=>V.songadd(b);b.appendChild(x)}},
+songadd(b){b.innerHTML='<h3>เพิ่มเพลงใหม่</h3><p style="color:var(--mute);font-size:14px;margin-bottom:8px">เลือกไฟล์เพลง (mp3 / m4a ไม่เกิน 10 MB) แล้วใส่ชื่อเพลงให้ด้วยน้าา</p><input id="adn" class="in" maxlength="80" placeholder="ชื่อเพลง"><input id="adr" class="in" maxlength="60" placeholder="ศิลปิน (ไม่ใส่ก็ได้)"><label class="btn ghost" for="adf" style="display:inline-block;cursor:pointer">🎵 เลือกไฟล์เพลง</label><input id="adf" type="file" accept="audio/*,.mp3,.m4a,.aac,.ogg,.wav" hidden><span id="adfn" style="margin-left:8px;font-size:13px;color:var(--mute)"></span><br><label class="btn ghost" for="adc" style="display:inline-block;cursor:pointer">🖼 เลือกปกเพลง (ไม่ใส่ก็ได้)</label><input id="adc" type="file" accept="image/*" hidden><span id="adcn" style="margin-left:8px;font-size:13px;color:var(--mute)"></span><br><button class="btn" id="adu" type="button">อัปโหลด</button><button class="btn ghost" id="adx" type="button" style="margin-left:8px">ยกเลิก</button><p id="adm" style="margin-top:10px;color:var(--mute);min-height:2.5em"></p>';
+ $('adf').onchange=()=>{const f=$('adf').files[0];$('adfn').textContent=f?f.name:'';if(f&&!$('adn').value)$('adn').value=f.name.replace(/\.[^.]+$/,'')};
+ $('adc').onchange=()=>{const f=$('adc').files[0];$('adcn').textContent=f?f.name:''};
+ $('adx').onclick=()=>V.music(b);
+ $('adu').onclick=async()=>{const f=$('adf').files[0],c=$('adc').files[0],t=$('adn').value.trim(),ar=$('adr').value.trim(),m=$('adm');
+  if(!f){m.textContent='เลือกไฟล์เพลงก่อนนะครับ';return}
+  const ex=(/\.([a-z0-9]+)$/i.exec(f.name)||[,''])[1].toLowerCase(),MT={mp3:'audio/mpeg',m4a:'audio/mp4',aac:'audio/aac',ogg:'audio/ogg',wav:'audio/wav'};
+  if(!MT[ex]){m.textContent='รองรับไฟล์ mp3 m4a aac ogg wav นะครับ';return}
+  if(f.size>10485760){m.textContent='ไฟล์ใหญ่เกิน 10 MB ครับ ลองบีบอัดก่อนน้าา';return}
+  if(!t){m.textContent='ใส่ชื่อเพลงด้วยนะครับ';return}
+  $('adu').disabled=true;m.textContent='กำลังอัปโหลด... รอแป๊บนึงน้าา';
+  try{const dir=mo3?'music3':'music',base='u'+Date.now().toString(36)+'_'+b64u((ar?ar+' - ':'')+t),st=sb.storage.from('photos');
+   const r=await st.upload(dir+'/'+base+'.'+ex,f,{contentType:MT[ex],upsert:false});if(r.error)throw r.error;
+   if(c){const ce=(/\.([a-z0-9]+)$/i.exec(c.name)||[,''])[1].toLowerCase(),CT={jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp'};if(CT[ce]&&c.size<=10485760)await st.upload(dir+'/'+base+'.'+ce,c,{contentType:CT[ce]})}
+   PLS[mo3?3:2]=await loadSongDir(dir);PL=PLS[mo3?3:2];vi=0;V.music(b)}
+  catch(e){m.textContent='อัปโหลดไม่สำเร็จ: '+(e.message||e);$('adu').disabled=false}}},
+music0(b){const TB=PL.concat(SPOTIFY.map(x=>({name:'Spotify · '+x.name,sp:x.url})));
  if(!TB.length){b.innerHTML='<h3>เพลงของเรา</h3><div class="eq" id="eq"><i></i><i style="animation-delay:-.2s"></i><i style="animation-delay:-.5s"></i><i style="animation-delay:-.3s"></i><i style="animation-delay:-.7s"></i></div><p style="color:var(--mute)">ทำนองตัวอย่าง รอใส่เพลงของเราทีหลัง</p><button class="btn" id="pl"></button>';
   const r=()=>{$('pl').textContent=mus?'⏸ หยุดเพลง':'▶ เล่นเพลง';$('eq').className=mus?'eq':'eq off'};r();$('pl').onclick=()=>{toggle();r()};return}
  if(vi>=TB.length)vi=0;const cu=TB[vi],tabs=TB.length>1?'<div class="pt" id="pt"></div>':'';
@@ -401,7 +431,22 @@ music(b){const TB=PL.concat(SPOTIFY.map(x=>({name:'Spotify · '+x.name,sp:x.url}
   $('vo').value=AU.volume*100;$('vo').oninput=()=>{AU.volume=$('vo').value/100};
   $('sk').oninput=()=>{if(isFinite(AU.duration))AU.currentTime=$('sk').value/1000*AU.duration};spUI();spTime()}
  if(TB.length>1)TB.forEach((p,i)=>{const t=document.createElement('button');t.type='button';t.textContent=p.name;if(i===vi)t.className='on';t.onclick=()=>{vi=i;V.music(b)};$('pt').appendChild(t)})},
-game(b){b.innerHTML='<h3>จับดาว</h3><p>แตะดาวที่ร่วงลงมาให้ได้มากที่สุดใน 20 วินาที หัวใจได้ 3 คะแนน</p><div id="gm"></div><p id="sc" style="margin-top:8px">คะแนน 0</p><button class="btn" id="st">เริ่มเลย</button>';
+game3(b){const MS=['ดอกนี้บานเพราะเธอยิ้มคร้าบ','ผีเสื้อมาหาเพราะเธอหอมกว่าดอกไม้อีกครับ','ปลูกรักทีละนิด ดอกไม้เลยบานทุกวันน้าา','วันนี้เธอก็น่ารักเหมือนเดิมเลยครับ','ขอบคุณที่อยู่ในสวนของเค้านะครับ','ดอกนี้ฝากให้โอปอครับ','ปลูกด้วยกันอีกสามเดือนนะครับ','ทุกดอกที่บาน มีเธออยู่ข้างหลังเสมอเลยน้าา'],FLW=['🌸','🌷','🌻','🌹','🪻','🌼'];
+ b.innerHTML='<h3>ปลูกสวนให้เบ่งบาน</h3><p>แตะดินเพื่อปลูก แตะอีกครั้งเพื่อรดน้ำนะครับ ต้องรอให้โตทีละขั้นน้าา ระวังผึ้ง 🐝 แตะไล่ก่อนมันกินต้นกล้าด้วยครับ!</p><div class="gp" id="gp"></div><p id="sc" style="margin-top:10px;min-height:4.5em"></p><button class="btn" id="st" type="button">เริ่มปลูก</button>';
+ let P=[],n=0,tl=0,msg='',run=0,iv,bv,rv;const tms=new Set(),tmo=(f,d)=>{const x=setTimeout(()=>{tms.delete(x);f()},d);tms.add(x)};
+ const stop=()=>{run=0;clearInterval(iv);clearInterval(bv);clearInterval(rv);tms.forEach(clearTimeout);tms.clear()};cl=stop;
+ const txt=()=>{$('sc').textContent=run?('เหลือ '+tl+' วิ · บานแล้ว '+n+' ดอก'+(msg?'\n'+msg:'')):''};
+ let E=[];
+ const draw=()=>{const nw=Date.now();P.forEach((q,i)=>{const e=E[i];if(!e)return;e.className='pt'+(nw<q.w?' gr':'');e.firstChild.textContent=q.s===0?'🟫':q.s===1?'🌱':q.s===2?'🌿':q.f;e.lastChild.style.display=q.bee?'':'none'})};
+ const mkPots=()=>{const g=$('gp');g.innerHTML='';E=P.map((q,i)=>{const e=document.createElement('button');e.type='button';e.className='pt';e.setAttribute('aria-label','กระถาง '+(i+1));e.innerHTML='<span></span><span class="bee" style="display:none">🐝</span>';e.onclick=()=>hit(i);g.appendChild(e);return e})};
+ const hit=i=>{if(!run)return;const q=P[i],nw=Date.now();if(q.bee){q.bee=false;msg='ไล่ผึ้งไปแล้วครับ';draw();txt();return}if(nw<q.w||q.s===3)return;
+  if(q.s===0){q.s=1;q.w=nw+700}else if(q.s===1){q.s=2;q.w=nw+1100}else if(q.s===2){q.s=3;q.f=FLW[Math.random()*FLW.length|0];n++;msg=MS[Math.random()*MS.length|0];tmo(()=>{q.s=0;q.f='';draw()},1800)}
+  draw();txt()};
+ const beeWave=()=>{if(!run)return;const c=P.filter(q=>(q.s===1||q.s===2)&&!q.bee);if(!c.length)return;const q=c[Math.random()*c.length|0];q.bee=true;draw();tmo(()=>{if(run&&q.bee){q.bee=false;q.s=0;msg='ผึ้งกินต้นกล้าไปแล้วครับ ฮือ';draw();txt()}},2400)};
+ $('st').onclick=()=>{stop();P=[];for(let i=0;i<6;i++)P.push({s:0,w:0,f:'',bee:false});mkPots();n=0;tl=45;msg='';run=1;$('st').style.display='none';draw();txt();
+  iv=setInterval(()=>{tl--;txt();if(tl<=0){stop();draw();$('sc').innerHTML='หมดเวลาแล้วครับ! สวนบาน '+n+' ดอก<br>'+(n>=10?'สวนสวยมากเลยครับ เหมือนคนปลูก':n>=5?'สวนกำลังสวยแล้วครับ ปลูกอีกนิดก็เต็มแล้ว':'ไม่เป็นไรนะครับ ดอกไม้ที่รอยังมีอีกเยอะ')+(msg?'<br><small></small>':'');const sm=$('sc').querySelector('small');if(sm)sm.textContent='ดอกสุดท้าย: '+msg;$('st').style.display='';$('st').textContent='ปลูกอีกครั้ง'}},1000);
+  rv=setInterval(draw,250);bv=setInterval(beeWave,rm?4000:2800)}},
+game(b){if(mo3)return V.game3(b);b.innerHTML='<h3>จับดาว</h3><p>แตะดาวที่ร่วงลงมาให้ได้มากที่สุดใน 20 วินาที หัวใจได้ 3 คะแนน</p><div id="gm"></div><p id="sc" style="margin-top:8px">คะแนน 0</p><button class="btn" id="st">เริ่มเลย</button>';
  let n=0,tl=0,a,k;const stop=()=>{clearInterval(a);clearInterval(k)};cl=stop,txt=()=>$('sc').textContent='คะแนน '+n+' · เหลือ '+tl+' วิ';
  $('st').onclick=()=>{stop();n=0;tl=20;$('gm').innerHTML='';txt();$('st').style.display='none';
   a=setInterval(()=>{const s=document.createElement('b'),h=Math.random()<.2;s.textContent=h?'💗':'✦';s.style.cssText='left:'+(Math.random()*80+4)+'%;color:'+(Math.random()<.5?'#ffd98a':'#ff9db8')+';animation-duration:'+(2+Math.random()*1.6)+'s';s.onpointerdown=()=>{n+=h?3:1;s.remove();txt()};s.onanimationend=()=>s.remove();$('gm').appendChild(s)},rm?700:420);
@@ -417,8 +462,8 @@ add(b){b.innerHTML='<h3>เพิ่มความทรงจำ</h3><input id
   catch(e){$('fm').textContent='บันทึกไม่สำเร็จ: '+(e.message||e)}
   $('fs').disabled=false}},
 mem(b,m){b.innerHTML='<h3></h3>'+(m.img?'<img class="mi" alt="" src="'+m.img+'">':'<div class="ph1">✦ ใส่รูปตรงนี้</div>');b.firstChild.textContent=m.title||'ความทรงจำของเรา';const p=document.createElement('p');p.style.cssText='margin-top:14px;white-space:pre-wrap';p.textContent=m.text;b.appendChild(p);
- if(sb&&m.id&&m.uid&&m.uid===ME){const o=document.createElement('div');o.className='mo';o.innerHTML='<button type="button" id="me">✎ แก้ไข</button><button type="button" id="md">🗑 ลบ</button>';b.appendChild(o);$('me').onclick=()=>memEdit(b,m);$('md').onclick=()=>memDel(b,m)}},
-fortune(b){b.innerHTML='<h3>คำทำนายความรัก</h3><p id="fr" style="min-height:5em;margin:12px 0;font-size:18px">แตะปุ่มเพื่อสุ่มคำทำนายจากดาว</p><button class="btn" id="fb">สุ่มเลย ✦</button>';$('fb').onclick=()=>{$('fr').textContent=FT[Math.random()*FT.length|0]}}
+ if(sb&&m.id){const o=document.createElement('div');o.className='mo';o.innerHTML='<button type="button" id="me">✎ แก้ไข</button><button type="button" id="md">🗑 ลบ</button>';b.appendChild(o);$('me').onclick=()=>memEdit(b,m);$('md').onclick=()=>memDel(b,m)}},
+fortune(b){b.innerHTML='<h3>คำทำนายความรัก</h3><p id="fr" style="min-height:5em;margin:12px 0;font-size:18px">แตะปุ่มเพื่อสุ่มคำทำนายจากดาว</p><button class="btn" id="fb">สุ่มเลย ✦</button>';$('fb').onclick=()=>{{const L=mo3?FT3:FT;$('fr').textContent=L[Math.random()*L.length|0]}}}
 };
 // ===== แก้ไข/ลบความทรงจำ (เฉพาะคนที่เพิ่ม) + ถามยืนยันหลายชั้น =====
 function conf(b,rs,yes,no){let i=0;(function show(){const r=rs[i];b.innerHTML='<div class="cf"><div class="q"></div><div class="qs"></div><div class="row"></div></div>';
@@ -431,24 +476,24 @@ function conf(b,rs,yes,no){let i=0;(function show(){const r=rs[i];b.innerHTML='<
  (r.m==='same'&&Math.random()<.5?[Y,N]:[N,Y]).forEach(x=>row.appendChild(x))})()}
 function memMsg(b,t,back){b.innerHTML='<p id="mm" style="margin:14px 0"></p>'+(back?'<button class="btn ghost" id="mb" type="button">กลับ</button>':'');$('mm').textContent=t;if(back)$('mb').onclick=back}
 function memDel(b,m){conf(b,[
- {q:'ลบความทรงจำนี้จริงเหรอ?',y:'ลบ',n:'ไม่ลบ',m:'n'},
- {q:'คิดดี ๆ อีกที ลบแล้วกู้คืนไม่ได้นะ',y:'ยังจะลบ',n:'เก็บไว้ก่อน',m:'shrink'},
- {q:'ครั้งสุดท้ายแล้วนะ',sub:'ปุ่มหน้าตาเหมือนกัน อ่านดี ๆ',y:'ลบเลย',n:'ไม่ลบ',m:'same'}],
+ {q:'ลบความทรงจำนี้จริงเหรอครับ?',y:'ลบ',n:'ไม่ลบ',m:'n'},
+ {q:'คิดดีๆ อีกทีนะครับ ลบแล้วกู้คืนไม่ได้นะ',y:'ยังจะลบ',n:'เก็บไว้ก่อน',m:'shrink'},
+ {q:'ครั้งสุดท้ายแล้วนะครับ',sub:'ปุ่มหน้าตาเหมือนกัน อ่านดีๆ น้าา',y:'ลบเลย',n:'ไม่ลบ',m:'same'}],
  async()=>{memMsg(b,'กำลังลบ...');
-  try{const r=await sb.from('memories').delete().eq('id',m.id).select('id');if(r.error)throw r.error;if(!r.data||!r.data.length)throw new Error('ไม่มีสิทธิ์ลบ (ลบได้เฉพาะคนที่เพิ่ม)');
+  try{const r=await sb.from('memories').delete().eq('id',m.id).select('id');if(r.error)throw r.error;if(!r.data||!r.data.length)throw new Error('ไม่มีสิทธิ์ลบ');
    if(m.path)await sb.storage.from('photos').remove([m.path]);
    const k=I.indexOf(m.it);if(k>=0)I.splice(k,1);if(m.el)m.el.remove();const j=MEM.indexOf(m);if(j>=0)MEM.splice(j,1);
    memMsg(b,'ลบแล้ว');setTimeout(close,900)}
   catch(e){memMsg(b,'ลบไม่สำเร็จ: '+(e.message||e),()=>V.mem(b,m))}},
  ()=>V.mem(b,m))}
 function memEdit(b,m){conf(b,[
- {q:'แก้จริงเหรอ?',y:'แก้',n:'ไม่แก้',m:'n'},
- {q:'แน่ใจนะ ข้อความเดิมจะหายไป',y:'แก้เลย',n:'ไม่แก้',m:'shrink'}],
+ {q:'แก้จริงเหรอครับ?',y:'แก้',n:'ไม่แก้',m:'n'},
+ {q:'แน่ใจนะครับ ข้อความเดิมจะหายไปนะ',y:'แก้เลย',n:'ไม่แก้',m:'shrink'}],
  ()=>{b.innerHTML='<h3>แก้ไขความทรงจำ</h3><input id="et" class="in" maxlength="60" placeholder="หัวข้อ (ไม่ใส่ก็ได้)"><textarea id="ey" class="in" rows="5" maxlength="800"></textarea><button class="btn" id="es" type="button">บันทึก ❤</button><button class="btn ghost" id="ec" type="button" style="margin-left:8px">ยกเลิก</button><p id="em2" style="margin-top:8px"></p>';
   $('et').value=m.raw||'';$('ey').value=m.text;$('ec').onclick=()=>V.mem(b,m);
   $('es').onclick=async()=>{const t=$('et').value.trim(),y=$('ey').value.trim();if(!t&&!y&&!m.path){$('em2').textContent='ใส่หัวข้อหรือข้อความอย่างน้อยหนึ่งอย่าง';return}
    $('es').disabled=true;$('em2').textContent='กำลังบันทึก...';
-   try{const r=await sb.from('memories').update({title:t||null,body:y}).eq('id',m.id).select('id');if(r.error)throw r.error;if(!r.data||!r.data.length)throw new Error('ไม่มีสิทธิ์แก้ (แก้ได้เฉพาะคนที่เพิ่ม)');
+   try{const r=await sb.from('memories').update({title:t||null,body:y}).eq('id',m.id).select('id');if(r.error)throw r.error;if(!r.data||!r.data.length)throw new Error('ไม่มีสิทธิ์แก้');
     m.raw=t;m.title=t||'ความทรงจำ';m.text=y;const sm=m.el&&m.el.querySelector('small');if(sm)sm.textContent=m.title.slice(0,14);V.mem(b,m)}
    catch(e){$('em2').textContent='บันทึกไม่สำเร็จ: '+(e.message||e);$('es').disabled=false}}},
  ()=>V.mem(b,m))}
@@ -472,18 +517,26 @@ function nextTr(auto){if(!Q.length)return;if(RP===2&&auto){AU.currentTime=0;AU.p
  if(SH&&Q.length>1){let k;do{k=Math.random()*Q.length|0}while(k===qi);qi=k}else{qi++;if(qi>=Q.length){if(RP===0&&auto){qi=Q.length-1;AU.pause();spUI();return}qi=0}}playQ()}
 function prevTr(){if(!Q.length)return;if(AU.currentTime>3){AU.currentTime=0;return}qi=(qi-1+Q.length)%Q.length;playQ()}
 AU.onplay=AU.onpause=spUI;AU.ontimeupdate=AU.onloadedmetadata=spTime;AU.onended=()=>nextTr(true);
-async function loadSong(){const sg=async n=>{const g=await sb.storage.from('photos').createSignedUrl(n,21600);return g.data?g.data.signedUrl:''},
+const b64u=s=>btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),
+ b64d=s=>{try{const t=s.replace(/-/g,'+').replace(/_/g,'/');return new TextDecoder().decode(Uint8Array.from(atob(t+'==='.slice((t.length+3)%4)),c=>c.charCodeAt(0)))}catch(e){return s}};
+async function loadSongDir(base){const sg=async n=>{const g=await sb.storage.from('photos').createSignedUrl(n,21600);return g.data?g.data.signedUrl:''},
  ld=async(dir,name)=>{const l=await sb.storage.from('photos').list(dir);if(l.error||!l.data)return null;
   const au=l.data.filter(x=>/\.(mp3|m4a|aac|ogg|wav)$/i.test(x.name)).sort((a,b)=>a.name.localeCompare(b.name)),im=l.data.filter(x=>/\.(jpe?g|png|webp)$/i.test(x.name));
-  const tracks=(await Promise.all(au.map(async f=>{const b=f.name.replace(/\.[^.]+$/,''),c=im.find(x=>x.name.replace(/\.[^.]+$/,'')===b)||im.find(x=>/^cover\./i.test(x.name)),p=b.split(' - ');
+  const tracks=(await Promise.all(au.map(async f=>{const b=f.name.replace(/\.[^.]+$/,''),c=im.find(x=>x.name.replace(/\.[^.]+$/,'')===b)||im.find(x=>/^cover\./i.test(x.name)),p=(/^u[0-9a-z]+_[A-Za-z0-9_-]+$/.test(b)?b64d(b.replace(/^u[0-9a-z]+_/,'')):b).split(' - ');
    return{title:(p[1]||p[0]).trim(),artist:p[1]?p[0].trim():'โบ๊ท & โอปอ',url:await sg(dir+'/'+f.name),cover:c?await sg(dir+'/'+c.name):''}}))).filter(t=>t.url);
   return tracks.length?{name,tracks}:null},
- root=await sb.storage.from('photos').list('music');if(root.error||!root.data)return;
- PL=(await Promise.all([ld('music','เพลงของเรา')].concat(root.data.filter(x=>!x.id).map(x=>ld('music/'+x.name,x.name))))).filter(Boolean)}
+ root=await sb.storage.from('photos').list(base);if(root.error||!root.data)return[];
+ return(await Promise.all([ld(base,'เพลงของเรา')].concat(root.data.filter(x=>!x.id).map(x=>ld(base+'/'+x.name,x.name))))).filter(Boolean)}
+const PLS={2:[],3:[]};
+async function loadSong(){PLS[2]=await loadSongDir('music');PLS[3]=await loadSongDir('music3');PL=PLS[mo3?3:2]}
+
 function setGif(el,url){const e=el.dataset.e,sm='<small>'+el.dataset.l+'</small>';el.classList.add('g');el.innerHTML='<img alt="" draggable="false" src="'+url+'">'+sm;el.firstChild.onerror=()=>{el.classList.remove('g');el.innerHTML=e+sm}}
-async function loadStickers(){const l=await sb.storage.from('photos').list('stickers');if(l.error||!l.data)return;
- for(const f of l.data){const m=/^([a-z]+)\.gif$/.exec(f.name);if(!m)continue;const g=await sb.storage.from('photos').createSignedUrl('stickers/'+f.name,21600);if(!g.data)continue;
-  if(m[1]!=='heart')document.querySelectorAll('.stk[data-t="'+m[1]+'"]').forEach(el=>setGif(el,g.data.signedUrl))}}
+const GF={2:{},3:{}};
+function restoreEmoji(el){el.classList.remove('g');el.innerHTML=el.dataset.e+'<small>'+el.dataset.l+'</small>'}
+function applyGifs(){document.querySelectorAll('.stk[data-t]').forEach(el=>{const u=GF[mo3?3:2][el.dataset.t];if(u)setGif(el,u);else if(el.classList.contains('g'))restoreEmoji(el)})}
+async function loadStickers(){for(const mo of[2,3]){const l=await sb.storage.from('photos').list(mo===2?'stickers':'stickers3');if(l.error||!l.data)continue;
+ for(const f of l.data){const m=/^([a-z]+)\.gif$/.exec(f.name);if(!m||m[1]==='heart')continue;const g=await sb.storage.from('photos').createSignedUrl((mo===2?'stickers/':'stickers3/')+f.name,21600);if(g.data)GF[mo][m[1]]=g.data.signedUrl}}
+ applyGifs()}
 async function loadLetter(){const c=await sb.from('site_content').select('key,value').in('key',['letter','letter3']);if(c.data)c.data.forEach(r=>{if(r.key==='letter3')LT3=r.value;else LT=r.value})}
 const em=u=>u.trim().toLowerCase().replace(/[^a-z0-9._-]/g,'')+'@example.com';
 function am(t){$('am').textContent=t||''}
