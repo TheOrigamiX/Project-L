@@ -124,6 +124,7 @@ body.gal.unl #sw{display:block}
 .pt .bee{position:absolute;top:2px;right:6px;font-size:28px;animation:bz .5s ease-in-out infinite alternate}
 @keyframes bz{to{transform:translate(-6px,4px) rotate(-12deg)}}
 #sc{white-space:pre-line}
+.ta{margin-left:auto;display:flex;gap:2px;flex:none}.ta button{background:none;border:0;color:var(--mute);opacity:.6;font-size:15px;min-width:34px;min-height:34px;cursor:pointer;text-shadow:none;padding:0}
 .g3{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
 .cd{aspect-ratio:1;border-radius:14px;border:1px solid #ffffff44;background:#ffffff14;font-size:30px;cursor:pointer;color:var(--moon);text-shadow:none;padding:0;transition:transform .25s,background .25s}
 .cd.on{background:#ffffff2e;transform:scale(1.05)}.cd.ok{background:#8affc122;opacity:.6}
@@ -289,6 +290,8 @@ function warp(el,dt,t){
  if(ex){const q=el-TEX;bur.visible=q<2000;if(bur.visible){for(let i=0;i<BN*3;i++){bp[i]+=bvl[i]*dt;bvl[i]*=.985}bur.geometry.attributes.position.needsUpdate=true;bur.material.opacity=1-clp(q,0,2000)}stars.scale.setScalar(Math.min(1,.05+q/1800))}}
 function endWarp(){stars.visible=true;stars.scale.setScalar(1);G.scale.setScalar(1.001);cam.fov=60;cam.updateProjectionMatrix();tun.visible=bigF.visible=bur.visible=false;WB.forEach(b=>{b.root.visible=false});$('hint').textContent=HT0;$('hint').style.opacity=1}
 // ===== เดือนที่ 3: ประตูปริศนา + แอนิเมชัน 10 วิ + สวนดอกไม้ =====
+// โฟลเดอร์ใน bucket photos ของแต่ละหน้า/เหตุการณ์ (เดือนที่ 2 อยู่ราก bucket เหมือนเดิม) — เพิ่มเหตุการณ์ใหม่ = เพิ่มบรรทัดที่นี่
+const EVT={2:{dir:''},3:{dir:'3 months/'}},evd=()=>EVT[mo3?3:2].dir;
 let mo3=false,t3=0,f3=0,UNL=false;const T3=10800,GY=-2.5;
 try{UNL=localStorage.getItem('l3')==='1'}catch(e){}
 const GD=new THREE.Group();GD.visible=false;G.add(GD);
@@ -412,11 +415,43 @@ songadd(b){b.innerHTML='<h3>เพิ่มเพลงใหม่</h3><p style
   if(f.size>10485760){m.textContent='ไฟล์ใหญ่เกิน 10 MB ครับ ลองบีบอัดก่อนน้าา';return}
   if(!t){m.textContent='ใส่ชื่อเพลงด้วยนะครับ';return}
   $('adu').disabled=true;m.textContent='กำลังอัปโหลด... รอแป๊บนึงน้าา';
-  try{const dir=mo3?'music3':'music',base='u'+Date.now().toString(36)+'_'+b64u((ar?ar+' - ':'')+t),st=sb.storage.from('photos');
+  try{const dir=evd()+'music',base='u'+Date.now().toString(36)+'_'+b64u((ar?ar+' - ':'')+t),st=sb.storage.from('photos');
    const r=await st.upload(dir+'/'+base+'.'+ex,f,{contentType:MT[ex],upsert:false});if(r.error)throw r.error;
    if(c){const ce=(/\.([a-z0-9]+)$/i.exec(c.name)||[,''])[1].toLowerCase(),CT={jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp'};if(CT[ce]&&c.size<=10485760)await st.upload(dir+'/'+base+'.'+ce,c,{contentType:CT[ce]})}
    PLS[mo3?3:2]=await loadSongDir(dir);PL=PLS[mo3?3:2];vi=0;V.music(b)}
   catch(e){m.textContent='อัปโหลดไม่สำเร็จ: '+(e.message||e);$('adu').disabled=false}}},
+songdel(b,t){conf(b,[
+ {q:'ลบเพลงนี้จริงเหรอครับ?',sub:t.title,y:'ลบ',n:'ไม่ลบ',m:'n'},
+ {q:'คิดดีๆ อีกทีนะครับ ลบแล้วกู้คืนไม่ได้นะ',y:'ยังจะลบ',n:'เก็บไว้ก่อน',m:'shrink'},
+ {q:'ครั้งสุดท้ายแล้วนะครับ',sub:'ปุ่มหน้าตาเหมือนกัน อ่านดีๆ น้าา',y:'ลบเลย',n:'ไม่ลบ',m:'same'}],
+ async()=>{memMsg(b,'กำลังลบ...');
+  try{const r=await sb.storage.from('photos').remove([t.path,t.cpath].filter(Boolean));if(r.error)throw r.error;if(!r.data||!r.data.length)throw new Error('ไม่มีสิทธิ์ลบ');
+   if(Q[qi]===t){AU.pause();Q=[];qi=-1}
+   PLS[mo3?3:2]=await loadSongDir(evd()+'music');PL=PLS[mo3?3:2];vi=0;V.music(b)}
+  catch(e){memMsg(b,'ลบไม่สำเร็จ: '+(e.message||e),()=>V.music(b))}},
+ ()=>V.music(b))},
+songedit(b,t){conf(b,[
+ {q:'แก้เพลงนี้จริงเหรอครับ?',sub:t.title,y:'แก้',n:'ไม่แก้',m:'n'},
+ {q:'แน่ใจนะครับ ชื่อเดิมจะหายไปนะ',y:'แก้เลย',n:'ไม่แก้',m:'shrink'}],
+ ()=>{b.innerHTML='<h3>แก้ไขเพลง</h3><input id="aen" class="in" maxlength="80" placeholder="ชื่อเพลง"><input id="aer" class="in" maxlength="60" placeholder="ศิลปิน (ไม่ใส่ก็ได้)"><div id="aep" style="margin:8px 0"></div><label class="btn ghost" for="aef" style="display:inline-block;cursor:pointer">🖼 เปลี่ยนปก</label><input id="aef" type="file" accept="image/*" hidden><button class="btn ghost" id="aex" type="button" style="margin-left:8px">🗑 เอาปกออก</button><span id="aen2" style="margin-left:8px;font-size:13px;color:var(--mute)"></span><br><button class="btn" id="aes" type="button">บันทึก ❤</button><button class="btn ghost" id="aec" type="button" style="margin-left:8px">ยกเลิก</button><p id="aem" style="margin-top:10px;color:var(--mute);min-height:2.5em"></p>';
+  $('aen').value=t.title;$('aer').value=t.artist==='โบ๊ท & โอปอ'?'':t.artist;
+  const showP=()=>{$('aep').innerHTML=t.cover&&!dropC&&!newC?'<img class="mi" alt="" style="max-height:110px;width:auto" src="'+t.cover+'">':''};let newC=null,dropC=false;showP();
+  $('aef').onchange=()=>{newC=$('aef').files[0]||null;dropC=false;$('aen2').textContent=newC?newC.name:'';$('aex').textContent='🗑 เอาปกออก';if(newC){const u=URL.createObjectURL(newC);$('aep').innerHTML='<img class="mi" alt="" style="max-height:110px;width:auto" src="'+u+'">'}else showP()};
+  $('aex').onclick=()=>{dropC=!dropC;newC=null;$('aen2').textContent=dropC?'จะเอาปกออกตอนบันทึกนะครับ':'';$('aex').textContent=dropC?'↩ ไม่เอาออกแล้ว':'🗑 เอาปกออก';showP()};
+  $('aec').onclick=()=>V.music(b);
+  $('aes').onclick=async()=>{const ti=$('aen').value.trim(),ar=$('aer').value.trim(),m=$('aem');if(!ti){m.textContent='ใส่ชื่อเพลงด้วยนะครับ';return}
+   $('aes').disabled=true;m.textContent='กำลังบันทึก... รอแป๊บนึงน้าา';
+   try{const st=sb.storage.from('photos'),i=t.path.lastIndexOf('/'),dir=t.path.slice(0,i),fn=t.path.slice(i+1),ex=/\.([^.]+)$/.exec(fn)[1],ob=fn.slice(0,fn.length-ex.length-1),
+     same=ti===t.title&&(ar||'โบ๊ท & โอปอ')===t.artist,pm=/^(u[0-9a-z]+)_/.exec(ob),nb=same?ob:(pm?pm[1]:'u'+Date.now().toString(36))+'_'+b64u((ar?ar+' - ':'')+ti);
+    let cp=t.cpath;
+    if(nb!==ob){const r=await st.move(t.path,dir+'/'+nb+'.'+ex);if(r.error)throw r.error;
+     if(cp){const ce=/\.([^.]+)$/.exec(cp)[1],r2=await st.move(cp,dir+'/'+nb+'.'+ce);cp=r2.error?cp:dir+'/'+nb+'.'+ce}}
+    if(dropC&&cp){await st.remove([cp]);cp=''}
+    if(newC){const CT={jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp'},ce=((/\.([a-z0-9]+)$/i.exec(newC.name)||[,''])[1]).toLowerCase();if(!CT[ce]||newC.size>10485760)throw new Error('ปกต้องเป็น jpg/png/webp ไม่เกิน 10 MB');
+     const np=dir+'/'+nb+'.'+ce,r3=await st.upload(np,newC,{contentType:CT[ce],upsert:true});if(r3.error)throw r3.error;if(cp&&cp!==np)await st.remove([cp])}
+    PLS[mo3?3:2]=await loadSongDir(evd()+'music');PL=PLS[mo3?3:2];V.music(b)}
+   catch(e){m.textContent='บันทึกไม่สำเร็จ: '+(e.message||e);$('aes').disabled=false}}},
+ ()=>V.music(b))},
 music0(b){const TB=PL.concat(SPOTIFY.map(x=>({name:'Spotify · '+x.name,sp:x.url})));
  if(!TB.length){b.innerHTML='<h3>เพลงของเรา</h3><div class="eq" id="eq"><i></i><i style="animation-delay:-.2s"></i><i style="animation-delay:-.5s"></i><i style="animation-delay:-.3s"></i><i style="animation-delay:-.7s"></i></div><p style="color:var(--mute)">ทำนองตัวอย่าง รอใส่เพลงของเราทีหลัง</p><button class="btn" id="pl"></button>';
   const r=()=>{$('pl').textContent=mus?'⏸ หยุดเพลง':'▶ เล่นเพลง';$('eq').className=mus?'eq':'eq off'};r();$('pl').onclick=()=>{toggle();r()};return}
@@ -424,7 +459,8 @@ music0(b){const TB=PL.concat(SPOTIFY.map(x=>({name:'Spotify · '+x.name,sp:x.url
  if(cu.sp){b.innerHTML='<div class="sp">'+tabs+'<iframe id="spf" title="Spotify" style="border:0;border-radius:12px;width:100%;height:352px" allow="autoplay; clipboard-write; encrypted-media; fullscreen" loading="lazy"></iframe><p style="color:var(--mute);font-size:12px;margin-top:8px">ฟังเต็มเพลงได้เมื่อล็อกอิน Spotify ในเบราว์เซอร์นี้ ถ้าไม่ล็อกอินจะได้ฟังแค่ตัวอย่าง</p></div>';
   const m=/^https:\/\/open\.spotify\.com\/(?:intl-[a-z]+\/)?(playlist|album|track|artist|episode|show)\/([A-Za-z0-9]+)/.exec(cu.sp);if(m)$('spf').src='https://open.spotify.com/embed/'+m[1]+'/'+m[2]+'?utm_source=generator'}
  else{b.innerHTML='<div class="sp">'+tabs+'<div class="cv" id="cv"></div><div class="tt" id="tt"></div><div class="ar" id="ar"></div><input class="rg" id="sk" type="range" min="0" max="1000" value="0" aria-label="ตำแหน่งเพลง"><div class="tm"><span id="t1">0:00</span><span id="t2">0:00</span></div><div class="ct"><button id="sh" type="button" aria-label="สุ่มเพลง">🔀</button><button id="pv" type="button" aria-label="ก่อนหน้า">⏮</button><button id="pp" class="pl2" type="button" aria-label="เล่นหรือหยุด">▶</button><button id="nx" type="button" aria-label="ถัดไป">⏭</button><button id="rp" type="button" aria-label="วนซ้ำ">🔁</button></div><div class="vl">🔈<input class="rg" id="vo" type="range" min="0" max="100" aria-label="ระดับเสียง"></div><div class="ls" id="ls2"></div></div>';
-  cu.tracks.forEach((t,i)=>{const r=document.createElement('div');r.className='tr';r.innerHTML='<span class="n">'+(i+1)+'</span><div><b></b><small></small></div>';r.querySelector('b').textContent=t.title;r.querySelector('small').textContent=t.artist;r.onclick=()=>{Q=cu.tracks.slice();qi=i;playQ()};$('ls2').appendChild(r)});
+  cu.tracks.forEach((t,i)=>{const r=document.createElement('div');r.className='tr';r.innerHTML='<span class="n">'+(i+1)+'</span><div><b></b><small></small></div>';r.querySelector('b').textContent=t.title;r.querySelector('small').textContent=t.artist;r.onclick=()=>{Q=cu.tracks.slice();qi=i;playQ()};
+  if(sb&&t.path){const ac=document.createElement('span');ac.className='ta';ac.innerHTML='<button type="button" aria-label="แก้ไขเพลง">✎</button><button type="button" aria-label="ลบเพลง">🗑</button>';ac.onclick=e=>e.stopPropagation();ac.children[0].onclick=()=>V.songedit(b,t);ac.children[1].onclick=()=>V.songdel(b,t);r.appendChild(ac)}$('ls2').appendChild(r)});
   $('pp').onclick=()=>{if(qi<0){Q=cu.tracks.slice();qi=SH?Math.random()*Q.length|0:0;playQ()}else if(AU.paused)AU.play().catch(()=>{});else AU.pause()};
   $('pv').onclick=()=>{if(qi<0)$('pp').onclick();else prevTr()};$('nx').onclick=()=>{if(qi<0)$('pp').onclick();else nextTr(false)};
   $('sh').onclick=()=>{SH=!SH;spUI()};$('rp').onclick=()=>{RP=(RP+1)%3;spUI()};
@@ -456,7 +492,7 @@ add(b){b.innerHTML='<h3>เพิ่มความทรงจำ</h3><input id
  $('lo').onclick=()=>sb.auth.signOut().then(()=>location.reload());
  $('fs').onclick=async()=>{const f=$('ff').files[0],tt=$('fy').value.trim();if(!tt&&!f){$('fm').textContent='ใส่รูปหรือข้อความอย่างน้อยหนึ่งอย่าง';return}
   $('fs').disabled=true;$('fm').textContent='กำลังบันทึก...';
-  try{let path=null;if(f){const gif=f.type==='image/gif';if(gif&&f.size>5242880)throw new Error('GIF ใหญ่เกิน 5 MB');const blob=gif?f:await shrink(f),u=(await sb.auth.getUser()).data.user;path=u.id+'/'+Date.now()+(gif?'.gif':'.jpg');const up=await sb.storage.from('photos').upload(path,blob,{contentType:gif?'image/gif':'image/jpeg'});if(up.error)throw up.error}
+  try{let path=null;if(f){const gif=f.type==='image/gif';if(gif&&f.size>5242880)throw new Error('GIF ใหญ่เกิน 5 MB');const blob=gif?f:await shrink(f),u=(await sb.auth.getUser()).data.user;path=(evd()?evd()+'memories/':'')+u.id+'/'+Date.now()+(gif?'.gif':'.jpg');const up=await sb.storage.from('photos').upload(path,blob,{contentType:gif?'image/gif':'image/jpeg'});if(up.error)throw up.error}
    const ins=await sb.from('memories').insert({title:$('ft').value.trim()||null,body:tt,image_path:path,month:mo3?3:2}).select('id,user_id,month,title,body,image_path').single();if(ins.error)throw ins.error;
    await pushMem(ins.data,true);$('fm').textContent='บันทึกแล้ว มีหัวใจดวงใหม่ลอยขึ้นมา ❤';$('ft').value=$('fy').value=$('ff').value='';$('fn').textContent=''}
   catch(e){$('fm').textContent='บันทึกไม่สำเร็จ: '+(e.message||e)}
@@ -488,14 +524,21 @@ function memDel(b,m){conf(b,[
  ()=>V.mem(b,m))}
 function memEdit(b,m){conf(b,[
  {q:'แก้จริงเหรอครับ?',y:'แก้',n:'ไม่แก้',m:'n'},
- {q:'แน่ใจนะครับ ข้อความเดิมจะหายไปนะ',y:'แก้เลย',n:'ไม่แก้',m:'shrink'}],
- ()=>{b.innerHTML='<h3>แก้ไขความทรงจำ</h3><input id="et" class="in" maxlength="60" placeholder="หัวข้อ (ไม่ใส่ก็ได้)"><textarea id="ey" class="in" rows="5" maxlength="800"></textarea><button class="btn" id="es" type="button">บันทึก ❤</button><button class="btn ghost" id="ec" type="button" style="margin-left:8px">ยกเลิก</button><p id="em2" style="margin-top:8px"></p>';
-  $('et').value=m.raw||'';$('ey').value=m.text;$('ec').onclick=()=>V.mem(b,m);
-  $('es').onclick=async()=>{const t=$('et').value.trim(),y=$('ey').value.trim();if(!t&&!y&&!m.path){$('em2').textContent='ใส่หัวข้อหรือข้อความอย่างน้อยหนึ่งอย่าง';return}
-   $('es').disabled=true;$('em2').textContent='กำลังบันทึก...';
-   try{const r=await sb.from('memories').update({title:t||null,body:y}).eq('id',m.id).select('id');if(r.error)throw r.error;if(!r.data||!r.data.length)throw new Error('ไม่มีสิทธิ์แก้');
+ {q:'แน่ใจนะครับ ของเดิมจะหายไปนะ',y:'แก้เลย',n:'ไม่แก้',m:'shrink'}],
+ ()=>{b.innerHTML='<h3>แก้ไขความทรงจำ</h3><input id="et" class="in" maxlength="60" placeholder="หัวข้อ (ไม่ใส่ก็ได้)"><textarea id="ey" class="in" rows="5" maxlength="800"></textarea><div id="eph" style="margin:8px 0"></div><label class="btn ghost" for="epf" style="display:inline-block;cursor:pointer">📷 เปลี่ยนรูป</label><input id="epf" type="file" accept="image/*" hidden><button class="btn ghost" id="epr" type="button" style="margin-left:8px">🗑 เอารูปออก</button><span id="epn" style="margin-left:8px;font-size:13px;color:var(--mute)"></span><br><button class="btn" id="es" type="button">บันทึก ❤</button><button class="btn ghost" id="ec" type="button" style="margin-left:8px">ยกเลิก</button><p id="em2" style="margin-top:8px"></p>';
+  $('et').value=m.raw||'';$('ey').value=m.text;$('ec').onclick=()=>V.mem(b,m);let newF=null,dropP=false;
+  const showP=()=>{$('eph').innerHTML=m.img&&!dropP&&!newF?'<img class="mi" alt="" style="max-height:140px;width:auto" src="'+m.img+'">':''};showP();
+  $('epf').onchange=()=>{newF=$('epf').files[0]||null;dropP=false;$('epn').textContent=newF?newF.name:'';$('epr').textContent='🗑 เอารูปออก';if(newF){$('eph').innerHTML='<img class="mi" alt="" style="max-height:140px;width:auto" src="'+URL.createObjectURL(newF)+'">'}else showP()};
+  $('epr').onclick=()=>{dropP=!dropP;newF=null;$('epn').textContent=dropP?'จะเอารูปออกตอนบันทึกนะครับ':'';$('epr').textContent=dropP?'↩ ไม่เอาออกแล้ว':'🗑 เอารูปออก';showP()};
+  $('es').onclick=async()=>{const t=$('et').value.trim(),y=$('ey').value.trim();if(!t&&!y&&(dropP||(!m.path&&!newF))){$('em2').textContent='ใส่หัวข้อ ข้อความ หรือรูปอย่างน้อยหนึ่งอย่างนะครับ';return}
+   $('es').disabled=true;$('em2').textContent='กำลังบันทึก...';let np=null,done=false;
+   try{const st=sb.storage.from('photos'),old=m.path;let path=dropP?null:m.path;
+    if(newF){const gif=newF.type==='image/gif';if(gif&&newF.size>5242880)throw new Error('GIF ใหญ่เกิน 5 MB');const blob=gif?newF:await shrink(newF),uid=(await sb.auth.getUser()).data.user.id,ed=EVT[m.mo||2].dir;np=(ed?ed+'memories/':'')+uid+'/'+Date.now()+(gif?'.gif':'.jpg');const up=await st.upload(np,blob,{contentType:gif?'image/gif':'image/jpeg'});if(up.error)throw up.error;path=np}
+    const r=await sb.from('memories').update({title:t||null,body:y,image_path:path}).eq('id',m.id).select('id');if(r.error)throw r.error;if(!r.data||!r.data.length)throw new Error('ไม่มีสิทธิ์แก้');done=true;
+    if(old&&old!==path)await st.remove([old]);
+    m.path=path;m.img='';if(path){const g=await st.createSignedUrl(path,21600);m.img=g.data?g.data.signedUrl:''}
     m.raw=t;m.title=t||'ความทรงจำ';m.text=y;const sm=m.el&&m.el.querySelector('small');if(sm)sm.textContent=m.title.slice(0,14);V.mem(b,m)}
-   catch(e){$('em2').textContent='บันทึกไม่สำเร็จ: '+(e.message||e);$('es').disabled=false}}},
+   catch(e){if(np&&!done)await sb.storage.from('photos').remove([np]);$('em2').textContent='บันทึกไม่สำเร็จ: '+(e.message||e);$('es').disabled=false}}},
  ()=>V.mem(b,m))}
 // ===== ล็อกอิน + ความทรงจำจาก Supabase =====
 let sb=null,ME='';
@@ -523,19 +566,19 @@ async function loadSongDir(base){const sg=async n=>{const g=await sb.storage.fro
  ld=async(dir,name)=>{const l=await sb.storage.from('photos').list(dir);if(l.error||!l.data)return null;
   const au=l.data.filter(x=>/\.(mp3|m4a|aac|ogg|wav)$/i.test(x.name)).sort((a,b)=>a.name.localeCompare(b.name)),im=l.data.filter(x=>/\.(jpe?g|png|webp)$/i.test(x.name));
   const tracks=(await Promise.all(au.map(async f=>{const b=f.name.replace(/\.[^.]+$/,''),c=im.find(x=>x.name.replace(/\.[^.]+$/,'')===b)||im.find(x=>/^cover\./i.test(x.name)),p=(/^u[0-9a-z]+_[A-Za-z0-9_-]+$/.test(b)?b64d(b.replace(/^u[0-9a-z]+_/,'')):b).split(' - ');
-   return{title:(p[1]||p[0]).trim(),artist:p[1]?p[0].trim():'โบ๊ท & โอปอ',url:await sg(dir+'/'+f.name),cover:c?await sg(dir+'/'+c.name):''}}))).filter(t=>t.url);
+   return{title:(p[1]||p[0]).trim(),artist:p[1]?p[0].trim():'โบ๊ท & โอปอ',url:await sg(dir+'/'+f.name),cover:c?await sg(dir+'/'+c.name):'',path:dir+'/'+f.name,cpath:c?dir+'/'+c.name:''}}))).filter(t=>t.url);
   return tracks.length?{name,tracks}:null},
  root=await sb.storage.from('photos').list(base);if(root.error||!root.data)return[];
  return(await Promise.all([ld(base,'เพลงของเรา')].concat(root.data.filter(x=>!x.id).map(x=>ld(base+'/'+x.name,x.name))))).filter(Boolean)}
 const PLS={2:[],3:[]};
-async function loadSong(){PLS[2]=await loadSongDir('music');PLS[3]=await loadSongDir('music3');PL=PLS[mo3?3:2]}
+async function loadSong(){PLS[2]=await loadSongDir(EVT[2].dir+'music');PLS[3]=await loadSongDir(EVT[3].dir+'music');PL=PLS[mo3?3:2]}
 
 function setGif(el,url){const e=el.dataset.e,sm='<small>'+el.dataset.l+'</small>';el.classList.add('g');el.innerHTML='<img alt="" draggable="false" src="'+url+'">'+sm;el.firstChild.onerror=()=>{el.classList.remove('g');el.innerHTML=e+sm}}
 const GF={2:{},3:{}};
 function restoreEmoji(el){el.classList.remove('g');el.innerHTML=el.dataset.e+'<small>'+el.dataset.l+'</small>'}
 function applyGifs(){document.querySelectorAll('.stk[data-t]').forEach(el=>{const u=GF[mo3?3:2][el.dataset.t];if(u)setGif(el,u);else if(el.classList.contains('g'))restoreEmoji(el)})}
-async function loadStickers(){for(const mo of[2,3]){const l=await sb.storage.from('photos').list(mo===2?'stickers':'stickers3');if(l.error||!l.data)continue;
- for(const f of l.data){const m=/^([a-z]+)\.gif$/.exec(f.name);if(!m||m[1]==='heart')continue;const g=await sb.storage.from('photos').createSignedUrl((mo===2?'stickers/':'stickers3/')+f.name,21600);if(g.data)GF[mo][m[1]]=g.data.signedUrl}}
+async function loadStickers(){for(const mo of[2,3]){const l=await sb.storage.from('photos').list(EVT[mo].dir+'stickers');if(l.error||!l.data)continue;
+ for(const f of l.data){const m=/^([a-z]+)\.gif$/.exec(f.name);if(!m||m[1]==='heart')continue;const g=await sb.storage.from('photos').createSignedUrl(EVT[mo].dir+'stickers/'+f.name,21600);if(g.data)GF[mo][m[1]]=g.data.signedUrl}}
  applyGifs()}
 async function loadLetter(){const c=await sb.from('site_content').select('key,value').in('key',['letter','letter3']);if(c.data)c.data.forEach(r=>{if(r.key==='letter3')LT3=r.value;else LT=r.value})}
 const em=u=>u.trim().toLowerCase().replace(/[^a-z0-9._-]/g,'')+'@example.com';
