@@ -176,6 +176,8 @@ body.mp #mb{display:none}
 #ty0 .sel{outline:2px solid #ffd166}
 #mu{position:absolute;left:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:3}
 body.na #xtl{animation:none}
+#lo2{right:auto;left:12px}
+#xb{grid-template-columns:repeat(5,1fr)}
 </style>
 </head>
 <body>
@@ -338,7 +340,8 @@ function warp(el,dt,t){
 function endWarp(){stars.visible=true;stars.scale.setScalar(1);G.scale.setScalar(1.001);cam.fov=60;cam.updateProjectionMatrix();tun.visible=bigF.visible=bur.visible=false;WB.forEach(b=>{b.root.visible=false});$('hint').textContent=HT0;$('hint').style.opacity=1}
 // ===== เดือนที่ 3: ประตูปริศนา + แอนิเมชัน 10 วิ + สวนดอกไม้ =====
 // โฟลเดอร์ใน bucket photos ของแต่ละหน้า/เหตุการณ์ (เดือนที่ 2 อยู่ราก bucket เหมือนเดิม) — เพิ่มเหตุการณ์ใหม่ = เพิ่มบรรทัดที่นี่
-const EVT={2:{dir:''},3:{dir:'3 months/'}},evd=()=>EVT[mo3?3:2].dir;
+function scn(){const x=document.getElementById('xm');return x&&x.classList.contains('on')?12:mo3?3:2}
+const EVT={2:{dir:''},3:{dir:'3 months/'},12:{dir:'christmas/'}},evd=()=>EVT[scn()].dir;
 let mo3=false,t3=0,f3=0,UNL=false;const T3=10800,GY=-2.5;
 try{UNL=localStorage.getItem('l3')==='1'}catch(e){}
 const GD=new THREE.Group();GD.visible=false;G.add(GD);
@@ -367,9 +370,9 @@ const sk3=document.createElement('button');sk3.className='sk3';sk3.type='button'
 function applyTheme(n){mo3=n===3;document.body.classList.toggle('m3',mo3);
  [disc,acc,halo,hole].forEach(o=>{o.visible=!mo3});rose.visible=!mo3&&tb>0;GD.visible=FF.visible=PT.visible=mo3;stars.material.opacity=mo3?.35:.95;if(mo3)pit=Math.min(1.35,Math.max(.25,pit));
  I.forEach(it=>{if(it.chip&&(it.el.textContent==='2 เดือน'||it.el.textContent==='3 เดือน'))it.el.textContent=mo3?'3 เดือน':'2 เดือน'});
- MEM.forEach(m=>{if(m.el)m.el.style.display=m.mo===(mo3?3:2)?'':'none'});
+ MEM.forEach(m=>{if(m.el)m.el.style.display=m.mo===(scn())?'':'none'});
  $('sw').textContent=mo3?'⇄ ไปเดือนที่ 2':'⇄ ไปเดือนที่ 3 ✦';
- try{AU.pause();if(mus&&mus!==1)clearInterval(mus);mus=null;Q=[];qi=-1;vi=0;PL=PLS[mo3?3:2]||[];applyGifs()}catch(e){}}
+ try{AU.pause();if(mus&&mus!==1)clearInterval(mus);mus=null;Q=[];qi=-1;vi=0;PL=PLS[scn()]||[];applyGifs()}catch(e){}}
 function unlockUI(){document.body.classList.add('unl');$('sw').textContent=mo3?'⇄ ไปเดือนที่ 2':'⇄ ไปเดือนที่ 3 ✦'}
 if(UNL)unlockUI();
 function quickSwap(n){if(ph!=='gal')return;const f=$('flash');f.classList.remove('on');void f.offsetWidth;f.classList.add('on');setTimeout(()=>applyTheme(n),500)}
@@ -465,7 +468,7 @@ songadd(b){b.innerHTML='<h3>เพิ่มเพลงใหม่</h3><p style
   try{const dir=evd()+'music',base='u'+Date.now().toString(36)+'_'+b64u((ar?ar+' - ':'')+t),st=sb.storage.from('photos');
    const r=await st.upload(dir+'/'+base+'.'+ex,f,{contentType:MT[ex],upsert:false});if(r.error)throw r.error;
    if(c){const ce=(/\.([a-z0-9]+)$/i.exec(c.name)||[,''])[1].toLowerCase(),CT={jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp'};if(CT[ce]&&c.size<=10485760)await st.upload(dir+'/'+base+'.'+ce,c,{contentType:CT[ce]})}
-   PLS[mo3?3:2]=await loadSongDir(dir);PL=PLS[mo3?3:2];vi=0;V.music(b)}
+   PLS[scn()]=await loadSongDir(dir);PL=PLS[scn()];vi=0;V.music(b)}
   catch(e){m.textContent='อัปโหลดไม่สำเร็จ: '+(e.message||e);$('adu').disabled=false}}},
 songdel(b,t){conf(b,[
  {q:'ลบเพลงนี้จริงเหรอครับ?',sub:t.title,y:'ลบ',n:'ไม่ลบ',m:'n'},
@@ -474,7 +477,7 @@ songdel(b,t){conf(b,[
  async()=>{memMsg(b,'กำลังลบ...');
   try{const r=await sb.storage.from('photos').remove([t.path,t.cpath].filter(Boolean));if(r.error)throw r.error;if(!r.data||!r.data.length)throw new Error('ไม่มีสิทธิ์ลบ');
    if(Q[qi]===t){AU.pause();Q=[];qi=-1}
-   PLS[mo3?3:2]=await loadSongDir(evd()+'music');PL=PLS[mo3?3:2];vi=0;V.music(b)}
+   PLS[scn()]=await loadSongDir(evd()+'music');PL=PLS[scn()];vi=0;V.music(b)}
   catch(e){memMsg(b,'ลบไม่สำเร็จ: '+(e.message||e),()=>V.music(b))}},
  ()=>V.music(b))},
 songedit(b,t){conf(b,[
@@ -496,7 +499,7 @@ songedit(b,t){conf(b,[
     if(dropC&&cp){await st.remove([cp]);cp=''}
     if(newC){const CT={jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp'},ce=((/\.([a-z0-9]+)$/i.exec(newC.name)||[,''])[1]).toLowerCase();if(!CT[ce]||newC.size>10485760)throw new Error('ปกต้องเป็น jpg/png/webp ไม่เกิน 10 MB');
      const np=dir+'/'+nb+'.'+ce,r3=await st.upload(np,newC,{contentType:CT[ce],upsert:true});if(r3.error)throw r3.error;if(cp&&cp!==np)await st.remove([cp])}
-    PLS[mo3?3:2]=await loadSongDir(evd()+'music');PL=PLS[mo3?3:2];V.music(b)}
+    PLS[scn()]=await loadSongDir(evd()+'music');PL=PLS[scn()];V.music(b)}
    catch(e){m.textContent='บันทึกไม่สำเร็จ: '+(e.message||e);$('aes').disabled=false}}},
  ()=>V.music(b))},
 music0(b){const TB=PL.concat(SPOTIFY.map(x=>({name:'Spotify · '+x.name,sp:x.url})));
@@ -540,7 +543,7 @@ add(b){b.innerHTML='<h3>เพิ่มความทรงจำ</h3><input id
  $('fs').onclick=async()=>{const f=$('ff').files[0],tt=$('fy').value.trim();if(!tt&&!f){$('fm').textContent='ใส่รูปหรือข้อความอย่างน้อยหนึ่งอย่าง';return}
   $('fs').disabled=true;$('fm').textContent='กำลังบันทึก...';
   try{let path=null;if(f){const gif=f.type==='image/gif';if(gif&&f.size>5242880)throw new Error('GIF ใหญ่เกิน 5 MB');const blob=gif?f:await shrink(f),u=(await sb.auth.getUser()).data.user;path=(evd()?evd()+'memories/':'')+u.id+'/'+Date.now()+(gif?'.gif':'.jpg');const up=await sb.storage.from('photos').upload(path,blob,{contentType:gif?'image/gif':'image/jpeg'});if(up.error)throw up.error}
-   const ins=await sb.from('memories').insert({title:$('ft').value.trim()||null,body:tt,image_path:path,month:mo3?3:2}).select('id,user_id,month,title,body,image_path').single();if(ins.error)throw ins.error;
+   const ins=await sb.from('memories').insert({title:$('ft').value.trim()||null,body:tt,image_path:path,month:scn()}).select('id,user_id,month,title,body,image_path').single();if(ins.error)throw ins.error;
    await pushMem(ins.data,true);$('fm').textContent='บันทึกแล้ว มีหัวใจดวงใหม่ลอยขึ้นมา ❤';$('ft').value=$('fy').value=$('ff').value='';$('fn').textContent=''}
   catch(e){$('fm').textContent='บันทึกไม่สำเร็จ: '+(e.message||e)}
   $('fs').disabled=false}},
@@ -593,7 +596,7 @@ function shrink(f){return new Promise((ok,no)=>{const im=new Image(),u=URL.creat
 async function pushMem(r,live){let img='';if(r.image_path){const g=await sb.storage.from('photos').createSignedUrl(r.image_path,21600);img=g.data?g.data.signedUrl:''}
  const m={img,title:r.title||'ความทรงจำ',text:r.body||'',raw:r.title||'',id:r.id,uid:r.user_id,path:r.image_path,mo:r.month||2};MEM.push(m);
  const d=live?(performance.now()-t0-1500)/1000:(CFG.length+MEM.length)*.2,el=mkHeart(m.title.slice(0,14),e=>open('mem',m,e.currentTarget));
- m.el=el;el.style.display=m.mo===(mo3?3:2)?'':'none';add(el,spot(),d,0);m.it=I[I.length-1]}
+ m.el=el;el.style.display=m.mo===(scn())?'':'none';add(el,spot(),d,0);m.it=I[I.length-1]}
 async function loadMem(){const r=await sb.from('memories').select('id,user_id,month,title,body,image_path').order('created_at');if(r.error||!r.data)return;await Promise.all(r.data.map(x=>pushMem(x)))}
 const AU=new Audio();AU.loop=false;let songUrl='',PL=[],vi=0,Q=[],qi=-1,SH=false,RP=1;
 const fm=x=>isFinite(x)?Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0'):'0:00';
@@ -617,8 +620,8 @@ async function loadSongDir(base){const sg=async n=>{const g=await sb.storage.fro
   return tracks.length?{name,tracks}:null},
  root=await sb.storage.from('photos').list(base);if(root.error||!root.data)return[];
  return(await Promise.all([ld(base,'เพลงของเรา')].concat(root.data.filter(x=>!x.id).map(x=>ld(base+'/'+x.name,x.name))))).filter(Boolean)}
-const PLS={2:[],3:[]};
-async function loadSong(){PLS[2]=await loadSongDir(EVT[2].dir+'music');PLS[3]=await loadSongDir(EVT[3].dir+'music');PL=PLS[mo3?3:2]}
+const PLS={2:[],3:[],12:[]};
+async function loadSong(){PLS[2]=await loadSongDir(EVT[2].dir+'music');PLS[3]=await loadSongDir(EVT[3].dir+'music');PLS[12]=await loadSongDir(EVT[12].dir+'music');PL=PLS[scn()]}
 
 function setGif(el,url){const e=el.dataset.e,sm='<small>'+el.dataset.l+'</small>';el.classList.add('g');el.innerHTML='<img alt="" draggable="false" src="'+url+'">'+sm;el.firstChild.onerror=()=>{el.classList.remove('g');el.innerHTML=e+sm}}
 const GF={2:{},3:{}};
@@ -663,27 +666,27 @@ function mloop(now){if(!MP.classList.contains('on'))return;praf=requestAnimation
   d.style.transform='translate(-50%,-50%) scale('+(n[0]===dest?1+w*w*9:1)+')';d.style.opacity=dest&&n[0]!==dest?1-w:1;d.style.zIndex=n[0]===dest?1:0});
  if(w>=1)arrive()}
 function showMap(){close();dest=warpT=0;$('st').style.display='none';
- NODES.forEach(n=>{const here=xon()?n[0]===12:n[0]===(mo3?3:2);n[6].querySelector('small').textContent=n[0]===3&&!UNL&&!mo3?'🔒 ยังล็อกอยู่':here?'● อยู่ตรงนี้':n[5]});
+ NODES.forEach(n=>{const here=xon()?n[0]===12:n[0]===(scn());n[6].querySelector('small').textContent=n[0]===3&&!UNL&&!mo3?'🔒 ยังล็อกอยู่':here?'● อยู่ตรงนี้':n[5]});
  MP.classList.add('on');document.body.classList.add('mp');cancelAnimationFrame(praf);praf=requestAnimationFrame(mloop)}
 function hideMap(){MP.classList.remove('on');document.body.classList.remove('mp')}
 function pick(k){if(dest)return;if(k===3&&!UNL&&!mo3)return NODES[1][6].querySelector('small').textContent='หาดาวที่ซ่อนอยู่ก่อนน้าา';dest=k;warpT=performance.now();if(!MOTION)arrive()}
 function arrive(){const k=dest;dest=warpT=0;hideMap();
  if(k===12){xenter();if(!MOTION)XT=performance.now()-2e4;return}
- xleave();if(k===2){if(mo3)MOTION?quickSwap(2):applyTheme(2)}else if(!mo3)MOTION?goM3():applyTheme(3)}
-function xleave(){$('xm').classList.remove('on');document.body.classList.remove('xon');XA.pause()}
+ xleave();if(k===2){if(mo3)applyTheme(2);if(MOTION&&ph==='gal'){ph='intro';start()}}else if(!mo3)MOTION?goM3():applyTheme(3)}
+function musicReset(){AU.pause();Q=[];qi=-1;vi=0;PL=PLS[scn()]||[]}
+function xleave(){if(!xon())return;$('xm').classList.remove('on');document.body.classList.remove('xon');musicReset()}
 V.portal=()=>setTimeout(showMap,0);$('mb').onclick=showMap;$('mx').onclick=hideMap;
 $('mg').onclick=()=>{const s=$('st');s.style.display=s.style.display==='block'?'none':'block'};
 $('ac').checked=MOTION;$('ac').onchange=e=>{MOTION=e.target.checked;document.body.classList.toggle('na',!MOTION);try{localStorage.setItem('anim',MOTION?'1':'0')}catch(x){}};
-function xenter(){const m=$('xm');m.classList.add('on');AU.pause();
+function xenter(){const m=$('xm');m.classList.add('on');
  m.querySelectorAll('.fl,#sl').forEach(e=>e.remove());
  XT=performance.now();$('xtl')&&$('xtl').remove();m.insertAdjacentHTML('beforeend','<div id="xtl">Merry Christmas</div>');
- m.insertAdjacentHTML('beforeend','<div id="sl">🦌🛷🎅</div>');
  document.body.classList.add('xon');const x=$('xb');x.innerHTML='<div id="ty0"><p>เลือกของ แล้วแตะบนต้นไม้</p></div>';const ty=$('ty0');
  [['⭐','ดาว'],['🔔','กระดิ่ง'],['🍬','ลูกกวาด'],['🎀','โบว์']].forEach(([i,n])=>{const q=xbtn(ty,i+'\n'+n,()=>{XI=i;ty.querySelectorAll('.btn').forEach(e=>e.classList.toggle('sel',e===q))});if(i===XI)q.classList.add('sel')});
- xbtn(x,'✨\nตกแต่ง',()=>ty.classList.toggle('on'));xbtn(x,'📷\nแขวนรูป',()=>open('xadd'));xbtn(x,'🎁\nของขวัญ',()=>open('xgift'));xbtn(x,'🛷\nเล่นเกม',()=>open('xgame'));
- $('mu')&&$('mu').remove();const mu=xbtn(m,'♪',async()=>{if(!XA.paused)return XA.pause();if(!XA.src){const l=await sb.storage.from('photos').list('christmas/music'),f=(l.data||[]).find(a=>/\.(mp3|m4a|aac|ogg|wav)$/i.test(a.name));if(!f)return alert('ยังไม่มีเพลงคริสต์มาสครับ');const g=await sb.storage.from('photos').createSignedUrl('christmas/music/'+f.name,21600);XA.src=g.data.signedUrl}XA.play().catch(()=>{})});mu.id='mu';mu.className='mc';
+ xbtn(x,'✨\nตกแต่ง',()=>ty.classList.toggle('on'));xbtn(x,'📷\nแขวนรูป',()=>open('add'));xbtn(x,'🎵\nเพลง',()=>open('music'));xbtn(x,'🎁\nของขวัญ',()=>open('xgift'));xbtn(x,'🛷\nเกม',()=>open('xgame'));
+ $('mu')&&$('mu').remove();musicReset();
  xdraw()}
-let X3=null,XT=0;
+let X3=null,XT=0,XD=[];
 function x3(){const T=THREE,t=$('tr'),R=new T.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(2,devicePixelRatio));t.appendChild(R.domElement);
  const S=new T.Scene(),C=new T.PerspectiveCamera(45,1,.1,200),G=new T.Group();S.add(G);
  const c=document.createElement('canvas');c.width=c.height=64;const q=c.getContext('2d'),gr=q.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'#fff');gr.addColorStop(.25,'#fffc');gr.addColorStop(1,'#fff0');q.fillStyle=gr;q.fillRect(0,0,64,64);const tx=new T.CanvasTexture(c);
@@ -702,17 +705,45 @@ function x3(){const T=THREE,t=$('tr'),R=new T.WebGLRenderer({antialias:true,alph
  const boxes=[0xe63946,0x4361ee,0xffb703,0x9d4edd,0x2ec4b6,0xff6f91].map((col,i)=>{const b=new T.Group(),s=rn(.8,1.3),a=i*1.047;b.add(new T.Mesh(new T.BoxGeometry(s,s,s),new T.MeshStandardMaterial({color:col,roughness:.4})));const rm=new T.MeshStandardMaterial({color:0xfff3c4,emissive:0x333322});b.add(new T.Mesh(new T.BoxGeometry(s*1.03,s*1.03,s*.18),rm),new T.Mesh(new T.BoxGeometry(s*.18,s*1.03,s*1.03),rm));b.position.set(Math.sin(a)*4.6,-5.4+s/2,Math.cos(a)*4.6);b.rotation.y=a;G.add(b);return b});
  S.add(new T.AmbientLight(0x8899cc,.9));const l=new T.DirectionalLight(0xffeecc,1);l.position.set(5,8,10);S.add(l);
  const fw=[];function boom(x,y,z){const col='hsl('+(Math.random()*360|0)+',100%,65%)',m=cloud(220,.34,()=>({p:[x,y,z],c:col}));const v=Array.from({length:220},()=>new T.Vector3(rn(-1,1),rn(-1,1),rn(-1,1)).normalize().multiplyScalar(rn(2,6)));fw.push({m,v,t:0})}
+ const ITM=new Map(),M=(c,o)=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.3,metalness:.45,emissive:c,emissiveIntensity:.25},o));
+ function P(g,geo,c,x=0,y=0,z=0,rz=0){const m=new T.Mesh(geo,typeof c==='object'?c:M(c));m.position.set(x,y,z);m.rotation.z=rz;g.add(m);return m}
+ const sp=r=>new T.SphereGeometry(r,16,12),cy=(a,b,l)=>new T.CylinderGeometry(a,b,l,12),tor=(r,t,a)=>new T.TorusGeometry(r,t,10,24,a||6.283),bx=(a,b,c)=>new T.BoxGeometry(a,b,c);
+ const starGeo=()=>{const g=new T.ExtrudeGeometry(sh,{depth:.2,bevelEnabled:true,bevelSize:.07,bevelThickness:.07});g.center();g.scale(.4,.4,.4);return g};
+ const MK=[g=>P(g,starGeo(),0xffd34d),
+  g=>{P(g,cy(.1,.3,.4),0xffc300);P(g,tor(.3,.05),0xffe08a,0,-.2).rotation.x=1.571;P(g,sp(.09),0xb8860b,0,-.3)},
+  g=>{for(let i=0;i<5;i++)P(g,cy(.09,.09,.13),i%2?0xffffff:0xe63946,.12,-.3+i*.13);for(let i=0;i<5;i++)P(g,sp(.09),i%2?0xffffff:0xe63946,.12*Math.cos(i*.785)-0,.3+.12*Math.sin(i*.785))},
+  g=>{[-1,1].forEach(s=>{P(g,tor(.17,.07),0xff4d8d,s*.19,.05,0,s*.4);P(g,bx(.1,.36,.06),0xff4d8d,s*.12,-.22,0,s*.45)});P(g,sp(.11),0xffb3cf)},
+  g=>P(g,new T.OctahedronGeometry(.36),0x4cc9f0,0,0,0),
+  g=>P(g,new T.TorusKnotGeometry(.2,.07,64,8),0xb388ff),
+  g=>{P(g,sp(.3),0xe63946);P(g,cy(.09,.09,.12),0xffd34d,0,.32);P(g,tor(.3,.04),0xffffff).rotation.x=1.571},
+  g=>{P(g,bx(.44,.44,.44),0x2ec4b6);P(g,bx(.46,.46,.09),0xfff3c4);P(g,bx(.09,.46,.46),0xfff3c4)}];
+ const at=(a,k,pad)=>{const r=4*(1-k)+pad;return[Math.sin(a*6.283)*r,-4.5+9*k,Math.cos(a*6.283)*r]};
+ function sync(list){const keep=new Set(list.map(o=>o.key));
+  ITM.forEach((v,key)=>{if(!keep.has(key)&&!v.die){v.die=.001;const w=v.g.getWorldPosition(new T.Vector3());boom(w.x,w.y,w.z)}});
+  list.forEach(o=>{const old=ITM.get(o.key);if(old){old.o=o;return}const g=new T.Group();MK[o.type](g);g.position.set(...at(o.a,o.k,.45));g.scale.setScalar(.001);G.add(g);ITM.set(o.key,{g,o,age:-Math.random()*(performance.now()-XT<3000?1.5:0),die:0})})}
+ // เลื่อนซานต้า
+ const SG=new T.Group(),sl=new T.Group(),legs=[];S.add(SG);SG.add(sl);
+ P(sl,bx(1.7,.6,1),0xc1121f);P(sl,bx(.3,1,1),0xc1121f,-.8,.45,0,.25);P(sl,tor(.4,.1,3.14),0xffd34d,.85,.05,0,-1.57);
+ [-.45,.45].forEach(z=>{P(sl,bx(2,.08,.1),0xffd34d,0,-.55,z);P(sl,tor(.25,.04,3.14),0xffd34d,1,-.3,z,-1.57)});
+ P(sl,sp(.42),0xd90429,-.1,.55);P(sl,sp(.26),0xffd7ba,0,1.05);P(sl,sp(.2),0xffffff,.16,.92);P(sl,new T.ConeGeometry(.24,.55,14),0xd90429,-.05,1.45,0,.35);P(sl,sp(.09),0xffffff,-.17,1.72);P(sl,sp(.45),0x2d6a4f,-.65,.6);
+ [2.1,3.5].forEach(x=>[-.4,.4].forEach(z=>{const d=new T.Group();d.position.set(x,0,z);SG.add(d);P(d,cy(.22,.2,.8),0x9c6644,0,0,0,1.571);P(d,sp(.2),0x9c6644,.55,.35);P(d,sp(.07),0xff1e1e,.75,.33);
+  [-.1,.1].forEach(q=>P(d,cy(.02,.03,.45),0xf5deb3,.48,.68,q,.3));[-.25,.25].forEach(u=>[-.1,.1].forEach(q=>{const l=P(d,cy(.05,.04,.55),0x6f4518,u,-.35,q);legs.push(l)}))}));
+ SG.add(new T.Line(new T.BufferGeometry().setFromPoints([new T.Vector3(.5,.5,0),new T.Vector3(3.9,.2,0)]),new T.LineBasicMaterial({color:0xffd34d})));
+ SG.scale.setScalar(.6);const trail=cloud(140,.28,()=>({p:[0,-99,0],c:'#ffd98a'}));let ti=0;
  let rot=0,vel=.25,D=19,down=null,last=0,run=false,nf=0;const E=R.domElement;
  function fit(){const w=t.clientWidth,ht=t.clientHeight;if(!w)return;R.setSize(w,ht,false);C.aspect=w/ht;D=Math.max(19,13/C.aspect);C.updateProjectionMatrix()}
  addEventListener('resize',fit);
  E.onpointerdown=e=>{down={x:e.clientX,y:e.clientY,l:e.clientX};vel=0;E.setPointerCapture(e.pointerId)};
  E.onpointermove=e=>{if(!down)return;const d=(e.clientX-down.l)*.008;down.l=e.clientX;rot+=d;vel=d*30};
  E.onpointercancel=()=>down=null;
- E.onpointerup=async e=>{const d=down;down=null;if(!d||Math.hypot(e.clientX-d.x,e.clientY-d.y)>8)return;
-  const r=E.getBoundingClientRect(),hh=Math.tan(Math.PI/8)*D,wy=(1-2*(e.clientY-r.top)/r.height)*hh-.8,wx=(2*(e.clientX-r.left)/r.width-1)*hh*C.aspect,k=(wy+4.5)/9,rad=4*(1-k)+.25;
-  if(k<0||k>1||Math.abs(wx)>rad*1.1)return boom(wx,wy,0);
-  const a=Math.asin(clp(wx/rad,-1,1))-rot;boom(wx,wy,1);
-  const res=await xq().insert({kind:'decor',body:XI,x:((a/6.283)%1+1)%1,y:clp(k,0,1)});if(res.error)alert(res.error.message);else xdraw()};
+ E.onpointerup=e=>{const d=down;down=null;if(!d||Math.hypot(e.clientX-d.x,e.clientY-d.y)>8)return;
+  const r=E.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;let hit=null,bd=38;
+  ITM.forEach(v=>{const w=v.g.getWorldPosition(new T.Vector3()),front=w.z>-.8;w.project(C);const q=Math.hypot((w.x+1)/2*r.width-px,(1-w.y)/2*r.height-py);if(front&&!v.die&&q<bd){bd=q;hit=v}});
+  if(hit)return hit.o.tap();
+  const hh=Math.tan(Math.PI/8)*D,wy=(1-2*py/r.height)*hh-.8,wx=(2*px/r.width-1)*hh*C.aspect,k=(wy+4.5)/9,rad=4*(1-k)+.25;
+  if(k<0||k>.95||Math.abs(wx)>rad*1.1)return boom(wx,wy,0);
+  const a=Math.asin(clp(wx/rad,-1,1))-rot;boom(wx,wy,2);
+  xq().insert({kind:'decor',body:XI,x:((a/6.283)%1+1)%1,y:clp(k,0,1)}).then(res=>res.error?alert(res.error.message):xdraw())};
  function frame(now){if(!xon()){run=false;return}requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000||0),s=(now-XT)/1000;last=now;
   const u=clp(s/4,0,1),e=1-Math.pow(1-u,3),m=1-Math.pow(1-clp(s/3,0,1),4);
   if(!down){rot+=vel*dt;vel+=(.25-vel)*dt*.8}G.rotation.y=rot;
@@ -724,20 +755,19 @@ function x3(){const T=THREE,t=$('tr'),R=new T.WebGLRenderer({antialias:true,alph
   if(s>3&&s<6&&nf<6&&s>3+nf*.35){nf++;boom(rn(-7,7),rn(1,7),rn(-4,1))}if(s<1)nf=0;
   for(let i=fw.length;i--;){const f=fw[i],p=f.m.geometry.attributes.position;f.t+=dt;f.v.forEach((v,j)=>{v.y-=dt*2.5;v.multiplyScalar(1-dt*1.4);p.setXYZ(j,p.getX(j)+v.x*dt*2,p.getY(j)+v.y*dt*2,p.getZ(j)+v.z*dt*2)});p.needsUpdate=true;f.m.material.opacity=1-f.t/2;if(f.t>2){S.remove(f.m);f.m.geometry.dispose();f.m.material.dispose();fw.splice(i,1)}}
   const orbit=(1-e)*5;C.position.set(Math.sin(orbit)*D*(1+(1-e)*1.4),(1-e)*16,Math.cos(orbit)*D*(1+(1-e)*1.4));C.lookAt(0,-.8,0);R.render(S,C);
-  t.querySelectorAll('button').forEach(b=>{const k=+b.dataset.k,a=b.dataset.a*6.283+rot,rad=4*(1-k)+.35,v=new T.Vector3(Math.sin(a)*rad,-4.5+9*k,Math.cos(a)*rad).project(C),back=Math.cos(a)<-.15;
-   b.style.left=(v.x+1)*50+'%';b.style.top=(1-v.y)*50+'%';b.style.opacity=s<3?0:back?.2:1;b.style.pointerEvents=back?'none':'auto';b.style.zIndex=back?0:2})}
- return{start(){fit();if(!run){run=true;last=performance.now();requestAnimationFrame(frame)}}}}
-async function xdraw(){const t=$('tr');if(!X3)X3=x3();X3.start();
- const [d,m]=await Promise.all([xq().select('*').eq('kind','decor'),sb.from('memories').select('title,body,image_path').eq('month',12).order('id')]);
- t.querySelectorAll('button').forEach(b=>b.remove());
- const put=(a,k,s,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=s;b.dataset.a=a;b.dataset.k=k;b.style.opacity=0;b.onclick=fn;t.appendChild(b)};
- (d.data||[]).forEach(o=>put(o.x,o.y,o.body,async()=>{if(confirm('เอาของตกแต่งชิ้นนี้ออกไหมครับ')){await xq().delete().eq('id',o.id);xdraw()}}));
- (m.data||[]).forEach((o,i)=>put((i*.618)%1,.08+.75*((i*.381+.15)%1),['🔴','🔵','🟡','🟣'][i%4],()=>open('xmem',o)))}
-V.xmem=async(b,o)=>{b.innerHTML='<h3></h3><img alt="" style="max-width:100%;border-radius:12px"><p></p>';b.querySelector('h3').textContent=o.title||'ความทรงจำ';b.querySelector('p').textContent=o.body||'';const im=b.querySelector('img');if(!o.image_path)return im.remove();const g=await sb.storage.from('photos').createSignedUrl(o.image_path,3600);if(g.data)im.src=g.data.signedUrl};
-V.xadd=b=>{b.innerHTML='<h3>แขวนความทรงจำ</h3><input id="xt" class="in" maxlength="60" placeholder="หัวข้อ"><textarea id="xx" class="in" rows="4" placeholder="ข้อความ"></textarea><input id="xf" class="in" type="file" accept="image/*"><p id="xe"></p>';
- xbtn(b,'แขวนเลย',async e=>{const tx=$('xx').value.trim(),f=$('xf').files[0];if(!tx)return $('xe').textContent='ใส่ข้อความก่อนนะครับ';e.target.disabled=true;
-  try{let path=null;if(f){path='christmas/memories/'+Date.now()+'.jpg';const u=await sb.storage.from('photos').upload(path,await shrink(f),{contentType:'image/jpeg'});if(u.error)throw u.error}
-   const r=await sb.from('memories').insert({title:$('xt').value.trim()||null,body:tx,image_path:path,month:12});if(r.error)throw r.error;close();xdraw()}catch(er){$('xe').textContent=er.message;e.target.disabled=false}})};
+  ITM.forEach((v,key)=>{v.age+=dt;const g=v.g;if(v.die){v.die+=dt*1.6;g.rotation.y+=dt*18;g.position.y+=dt*4;g.scale.setScalar(Math.max(.001,1-v.die));if(v.die>=1){G.remove(g);g.traverse(m=>{if(m.geometry){m.geometry.dispose();m.material.dispose()}});ITM.delete(key)}return}
+   const k=clp(v.age/.9,0,1),el=k===1?1:1-Math.pow(2,-9*k)*Math.cos(k*14);g.scale.setScalar(Math.max(.001,el));g.position.y=at(v.o.a,v.o.k,.45)[1]+(1-k)*(1-k)*3;g.rotation.y+=dt*(1+(1-k)*14)});
+  const fly=now/1000*.55,pos=a=>new T.Vector3(Math.cos(a)*5,2.6+Math.sin(a*2)*1.6,Math.sin(a)*6-1),p0=pos(-fly),p1=pos(-fly-.06);
+  SG.position.copy(p0);SG.rotation.set(0,Math.atan2(-(p1.z-p0.z),p1.x-p0.x),(p1.y-p0.y)*.8,'YZX');legs.forEach((l,i)=>l.rotation.z=Math.sin(now/90+i*1.6)*.7);
+  const tp=trail.geometry.attributes.position;for(let n=0;n<2;n++){ti=(ti+1)%140;tp.setXYZ(ti,p0.x+rn(-.3,.3),p0.y+rn(-.3,.2),p0.z+rn(-.3,.3))}for(let i=0;i<140;i++)tp.setY(i,tp.getY(i)-dt*.6);tp.needsUpdate=true;
+  if(now-chk>600){chk=now;const s2=MEM.filter(m=>m.mo===12).map(m=>m.id).join();if(s2!==sig){sig=s2;xdraw()}}}
+ let chk=0,sig='';
+ return{sync,start(){fit();if(!run){run=true;last=performance.now();requestAnimationFrame(frame)}}}}
+async function xdraw(){if(!X3)X3=x3();X3.start();const d=await xq().select('*').eq('kind','decor');if(d.data)XD=d.data;
+ const T4={'⭐':0,'🔔':1,'🍬':2,'🎀':3},hs=s=>[...String(s)].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
+ X3.sync([...XD.map(o=>({key:'d'+o.id,type:T4[o.body]||0,a:o.x,k:o.y,tap:()=>open('xdel',o)})),
+  ...MEM.filter(m=>m.mo===12).map((m,i)=>({key:'m'+m.id,type:4+hs(m.id)%4,a:(i*.618)%1,k:.08+.72*((i*.381+.15)%1),tap:()=>m.el.onclick({currentTarget:m.el})}))])}
+V.xdel=(b,o)=>{b.innerHTML='<h3>ของตกแต่ง '+(['⭐','🔔','🍬','🎀'].includes(o.body)?o.body:'')+'</h3>';xbtn(b,'เอาออกจากต้น',async()=>{const r=await xq().delete().eq('id',o.id);if(r.error)return alert(r.error.message);close();xdraw()});xbtn(b,'เก็บไว้',close)};
 V.xgift=async b=>{b.innerHTML='<h3>กล่องของขวัญ</h3><textarea id="gt" class="in" rows="3" maxlength="1000" placeholder="ฝากข้อความถึงอีกคน"></textarea><p id="ge"></p>';
  xbtn(b,'ห่อของขวัญ 🎁',async()=>{const v=$('gt').value.trim();if(!v)return;const r=await xq().insert({kind:'gift',body:v});if(r.error)$('ge').textContent=r.error.message;else{close();open('xgift')}});
  const r=await xq().select('body,user_id').eq('kind','gift').neq('user_id',ME);const l=r.data||[];
