@@ -222,7 +222,7 @@ body.xon #ra{bottom:calc(112px + env(safe-area-inset-bottom,0px))}body.mp #ra,bo
   </button>
   <p id="ihp">กดหัวใจค้างไว้นะครับ อย่าปล่อยน้าา</p>
 </div>
-<div id="auth"><div class="panel"><h3>เฉพาะคนสำคัญ</h3><input id="ae" class="in" type="text" placeholder="ชื่อผู้ใช้" autocomplete="username" autocapitalize="none" spellcheck="false"><input id="ap" class="in" type="password" placeholder="รหัสผ่าน" autocomplete="current-password"><button class="btn" id="lg" type="button">เข้าสู่ระบบ</button><p id="am" style="margin-top:10px;font-size:14px"></p></div></div>
+<div id="auth"><div class="panel"><h3>เฉพาะคนสำคัญ</h3><input id="ae" class="in" type="text" placeholder="ชื่อผู้ใช้" autocomplete="username" autocapitalize="none" spellcheck="false"><input id="ap" class="in" type="password" placeholder="รหัสผ่าน" autocomplete="current-password"><button class="btn" id="lgb" type="button">เข้าสู่ระบบ</button><p id="am" style="margin-top:10px;font-size:14px"></p></div></div>
 <div id="hint">ลากเพื่อหมุน · บีบหรือเลื่อนล้อเพื่อซูม · แตะสติกเกอร์เพื่อเปิด</div>
 <button id="lo2" type="button">ออกจากระบบ</button>
 <div id="zb"><button id="zi" type="button" aria-label="ซูมเข้า">＋</button><button id="zo" type="button" aria-label="ซูมออก">－</button></div>
@@ -661,12 +661,21 @@ async function loadStickers(){for(const mo of[2,3]){const l=await sb.storage.fro
  for(const f of l.data){const m=/^([a-z]+)\.gif$/.exec(f.name);if(!m||m[1]==='heart')continue;const g=await sb.storage.from('photos').createSignedUrl(EVT[mo].dir+'stickers/'+f.name,21600);if(g.data)GF[mo][m[1]]=g.data.signedUrl}}
  applyGifs()}
 async function loadLetter(){const c=await sb.from('site_content').select('key,value').in('key',['letter','letter3']);if(c.data)c.data.forEach(r=>{if(r.key==='letter3')LT3=r.value;else LT=r.value})}
-const em=u=>u.trim().toLowerCase().replace(/[^a-z0-9._-]/g,'')+'@example.com';
+const em=u=>{u=u.trim().toLowerCase();return u.includes('@')?u:u.replace(/[^a-z0-9._-]/g,'')+'@example.com'};
 function am(t){$('am').textContent=t||''}
 async function afterLogin(){$('auth').style.display='none';try{ME=(await sb.auth.getUser()).data.user.id}catch(e){}document.body.classList.remove('lock');document.body.classList.add('inn');await Promise.all([loadStickers(),loadLetter(),loadSong()]);await loadMem()}
 if(SB.url&&window.supabase){document.body.classList.add('lock');sb=supabase.createClient(SB.url,SB.key);$('lo2').onclick=()=>sb.auth.signOut().then(()=>location.reload());
  sb.auth.getSession().then(({data})=>{if(data.session)afterLogin();else $('auth').style.display='grid'});
- $('lg').onclick=async()=>{am('กำลังเข้าสู่ระบบ...');const r=await sb.auth.signInWithPassword({email:em($('ae').value),password:$('ap').value});if(r.error)am('เข้าไม่ได้: '+r.error.message);else afterLogin()};
+ $('lgb').onclick=async()=>{const b=$('lgb'),u=$('ae').value.trim(),p=$('ap').value,C=window.CATS||{say(){}};if(b.disabled)return;
+   const bad=t=>{am(t);C.say('no')};
+   if(!u||!p)return bad('กรอกชื่อผู้ใช้กับรหัสผ่านก่อนนะ');
+   if(!u.includes('@')&&/[^a-z0-9._\- ]/i.test(u))return bad('ชื่อผู้ใช้ต้องเป็นภาษาอังกฤษหรือตัวเลขนะ');
+   b.disabled=true;am('กำลังเข้าสู่ระบบ...');
+   try{const r=await sb.auth.signInWithPassword({email:em(u),password:p});
+    if(r.error){b.disabled=false;return bad(/invalid login/i.test(r.error.message)?'ชื่อหรือรหัสผ่านไม่ถูกน้า ลองใหม่อีกที':'เข้าไม่ได้: '+r.error.message)}
+    am('เย้! ยินดีต้อนรับ');C.say('yes');setTimeout(afterLogin,1600)}
+   catch(e){b.disabled=false;bad('เชื่อมต่อไม่ได้ เช็กอินเทอร์เน็ตแล้วลองใหม่นะ')}};
+  $('ae').onkeydown=$('ap').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)$('lgb').click()};
 }
 // ===== แผนที่ดาว + คริสต์มาส =====
 document.body.insertAdjacentHTML('beforeend','<button id="mb" type="button" aria-label="แผนที่ดาว"><svg viewBox="0 0 32 32" width="30" fill="#ffd98a" stroke="#ffd98a"><path d="M7 25L15 15L26 7M15 15L25 22" fill="none" stroke-width="1.5"/><circle cx="7" cy="25" r="3"/><circle cx="15" cy="15" r="3.5"/><circle cx="26" cy="7" r="3"/><circle cx="25" cy="22" r="2.5"/></svg></button><div id="xm"><div id="tr"></div><div id="xb"></div></div>');
@@ -949,6 +958,113 @@ document.addEventListener('change',e=>{const i=e.target;if(!i.matches||!i.matche
 $('intro').insertAdjacentHTML('beforeend','<button id="sk0" type="button">ข้าม ⏭</button>');
 $('sk0').onclick=()=>{start();t0=performance.now()-WT};
 ['gesturestart','dblclick'].forEach(n=>document.addEventListener(n,e=>e.preventDefault(),{passive:false}));
+</script>
+
+<style>
+#auth{align-content:safe center;justify-items:center;overflow:auto;background:radial-gradient(120% 90% at 50% 10%,#3b2a7a,#120f36 55%,#070b1f)}
+#auth .panel{width:min(100%,400px);max-height:none;overflow:visible;padding-top:44px;animation:cIn .9s .15s cubic-bezier(.2,1.5,.4,1) both}
+#cats{width:min(100%,400px);margin-bottom:-30px;position:relative;z-index:2;pointer-events:none;overflow:visible}
+#sky{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+#sky i{position:absolute;font-style:normal;animation:tw 2.4s ease-in-out infinite}
+#sky i.up{bottom:-40px;animation:up 9s linear infinite}
+#cats *{transform-box:fill-box;transform-origin:center}
+.cat{animation:pop 1s cubic-bezier(.2,1.6,.4,1) both}
+.body{animation:br 3s ease-in-out infinite;transform-origin:bottom!important}
+.tail{animation:tl 2.6s ease-in-out infinite alternate;transform-origin:0 100%!important}
+.tail.l{animation-name:tr2;transform-origin:100% 100%!important}
+.ear{animation:er 4s infinite;transform-origin:bottom!important}
+.eye{animation:bl 4.2s infinite}
+.pup{transition:transform .15s}
+.paw{transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.hide .paw{transform:translateY(-54px)}
+.hide .c2 .paw.r{transform:translate(8px,-32px)}
+.hide .head{transform:rotate(-4deg)}
+.head{transition:transform .3s}
+.no .head{animation:no .18s 5}
+.yes .cat{animation:hop .5s ease-in-out 3}
+.mouth{transition:transform .3s}.yes .mouth{transform:scale(1.5)}
+#auth.still *{animation:none!important;transition:none!important}
+@keyframes cIn{from{opacity:0;transform:translateY(60px) scale(.85)}}
+@keyframes pop{from{opacity:0;transform:translateY(90px) scale(.4)}}
+@keyframes br{50%{transform:scale(1.04,.96)}}
+@keyframes tl{from{transform:rotate(-14deg)}to{transform:rotate(24deg)}}
+@keyframes tr2{from{transform:rotate(14deg)}to{transform:rotate(-24deg)}}
+@keyframes er{0%,88%,96%,100%{transform:none}92%{transform:rotate(-13deg)}}
+@keyframes bl{0%,93%,100%{transform:none}96%{transform:scaleY(.08)}}
+@keyframes no{25%{transform:translateX(-9px) rotate(-6deg)}75%{transform:translateX(9px) rotate(6deg)}}
+@keyframes hop{50%{transform:translateY(-34px) rotate(5deg)}}
+@keyframes tw{50%{opacity:.15;transform:scale(.5)}}
+@keyframes up{to{transform:translateY(-115vh) rotate(360deg)}}
+</style>
+<script>
+(()=>{const A=document.getElementById('auth'),P=A.querySelector('.panel'),ap=document.getElementById('ap'),ae=document.getElementById('ae');
+if(typeof rm!=='undefined'&&rm)A.classList.add('still');
+const cat=(n,x,f,ln,eye,side)=>`<g transform="translate(${x} 0)"><g class="cat c${n}" style="animation-delay:${n*.2}s">
+<path class="tail ${side<0?'l':''}" d="${side<0?'M35 145C-8 148-6 108 8 88':'M125 145C168 148 166 108 152 88'}" fill="none" stroke="${f}" stroke-width="15" stroke-linecap="round"/>
+<ellipse class="body" cx="80" cy="128" rx="48" ry="38" fill="${f}" stroke="${ln}" stroke-width="2"/>
+<g class="head"><path class="ear" d="M34 62L32 12L70 36Z" fill="${f}" stroke="${ln}" stroke-width="2" stroke-linejoin="round"/><path class="ear" style="animation-delay:.3s" d="M126 62L128 12L90 36Z" fill="${f}" stroke="${ln}" stroke-width="2" stroke-linejoin="round"/>
+<path d="M39 44L38 23L57 36ZM121 44L122 23L103 36Z" fill="#ff9db8"/>
+<ellipse cx="80" cy="70" rx="55" ry="45" fill="${f}" stroke="${ln}" stroke-width="2"/>
+${[58,102].map(e=>`<g class="eye"><ellipse cx="${e}" cy="66" rx="13" ry="15" fill="${eye}"/><g class="pup"><ellipse cx="${e}" cy="67" rx="6" ry="11" fill="#111"/><circle cx="${e+3}" cy="61" r="3.5" fill="#fff"/></g></g>`).join('')}
+<ellipse cx="42" cy="85" rx="9" ry="5" fill="#ff7fa5" opacity=".55"/><ellipse cx="118" cy="85" rx="9" ry="5" fill="#ff7fa5" opacity=".55"/>
+<path d="M75 81h10l-5 6Z" fill="#ff7fa5"/><path class="mouth" d="M70 91q5 7 10-2q5 9 10 2" fill="none" stroke="${ln}" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M38 80L8 74M38 89L10 93M122 80L152 74M122 89L150 93" stroke="${ln}" stroke-width="1.5" opacity=".7"/></g>
+${[55,105].map((px,i)=>`<g class="paw ${i?'r':''}"><ellipse cx="${px}" cy="134" rx="18" ry="15" fill="${f}" stroke="${ln}" stroke-width="2.5"/><path d="M${px-6} 140v7M${px+6} 140v7" stroke="${ln}" stroke-width="2"/></g>`).join('')}
+</g></g>`;
+A.insertAdjacentHTML('afterbegin','<div id="sky"></div><svg id="cats" viewBox="0 0 360 155" role="img" aria-label="แมวดำและแมวขาว">'+cat(1,12,'#1c1826','#8d7fb8','#ffd45c',-1)+cat(2,188,'#fdfaff','#8a7f9e','#7fd6ff',1)+'</svg>');
+const S=document.getElementById('cats'),sky=document.getElementById('sky'),R=Math.random;
+const add=(t,c,css,life)=>{const i=document.createElement('i');i.textContent=t;i.className=c;i.style.cssText=css;sky.append(i);if(life)setTimeout(()=>i.remove(),life)};
+for(let i=0;i<45;i++)add('✦','',`left:${R()*100}%;top:${R()*100}%;color:#ffe9a8;font-size:${5+R()*12}px;animation-delay:${-R()*3}s`);
+for(let i=0;i<14;i++)add(['♥','🐾','🐟','🧶'][i%4],'up',`left:${R()*96}%;color:#ff9db8;font-size:${14+R()*16}px;opacity:.55;animation-delay:${-R()*9}s`);
+const look=(x,y)=>S.querySelectorAll('.pup').forEach(p=>p.style.transform=`translate(${x}px,${y}px)`);
+A.addEventListener('pointermove',e=>{const r=S.getBoundingClientRect();look(Math.max(-5,Math.min(5,(e.clientX-r.left-r.width/2)/30)),Math.max(-3,Math.min(3,(e.clientY-r.top)/60)))});
+ae.addEventListener('input',()=>look(Math.min(5,ae.value.length*.6-5),3));
+ap.addEventListener('focus',()=>S.classList.add('hide'));ap.addEventListener('blur',()=>S.classList.remove('hide'));
+window.CATS={say(k){S.classList.remove('hide','no','yes');void S.getBoundingClientRect();S.classList.add(k);
+ if(k==='yes')for(let i=0;i<40;i++)add(i%3?'♥':'✦','',`left:50%;top:45%;font-size:${14+R()*22}px;color:hsl(${320+R()*90},100%,75%);transition:transform 1.4s cubic-bezier(.1,.8,.3,1),opacity 1.4s;animation:none`,1500);
+ if(k==='yes')requestAnimationFrame(()=>requestAnimationFrame(()=>sky.querySelectorAll('i[style*="1.4s"]').forEach(i=>{i.style.transform=`translate(${(R()-.5)*90}vw,${(R()-.5)*90}vh) rotate(${R()*720}deg)`;i.style.opacity=0})))
+ else setTimeout(()=>S.classList.remove('no'),1000)}};
+})();
+</script>
+<style>#cats .c2{pointer-events:auto;cursor:pointer}#cats text{font-family:Mali,sans-serif}</style>
+<script>
+(()=>{const S=document.getElementById('cats'),A=document.getElementById('auth');if(!S||!window.CATS)return;
+const q=s=>S.querySelector(s),B=q('.c1'),W=q('.c2'),Bh=q('.c1 .head'),Wh=q('.c2 .head'),Bt=q('.c1 .tail'),Wt=q('.c2 .tail'),Wp=q('.c2 .paw'),Wp2=q('.c2 .paw.r'),R=Math.random;
+let busy=false,T=[],run=[],fx=[];
+const T_=(x=0,y=0,r=0,sx=1,sy=sx)=>`translate(${x}px,${y}px) rotate(${r}deg) scale(${sx},${sy})`;
+const mv=(el,list,d,o={})=>run.push(el.animate(list.map(a=>({transform:T_(...a)})),{duration:d,easing:'ease-in-out',...o}));
+const at=(ms,fn)=>T.push(setTimeout(fn,ms));
+const el=(html)=>{const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=html;g.style.pointerEvents='none';S.append(g);fx.push(g);return g};
+const fly=(txt,path,d,size=26)=>{const g=el(`<text text-anchor="middle" font-size="${size}">${txt}</text>`);
+ run.push(g.animate(path.map(([x,y,r=0,k=1,op=1])=>({transform:T_(x,y,r,k),opacity:op})),{duration:d,fill:'forwards',easing:'ease-in-out'}));return g};
+const say=(x,t,ms=1500,y=-12)=>{const w=t.length*8+24,g=el(`<g transform="translate(${x} ${y})"><rect x="${-w/2}" y="-20" width="${w}" height="28" rx="14" fill="#fff" stroke="#ff9db8" stroke-width="2"/><text text-anchor="middle" font-size="14" fill="#2a1040">${t}</text></g>`);
+ run.push(g.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none',offset:.15},{opacity:1,offset:.85},{opacity:0}],{duration:ms,fill:'forwards'}))};
+const burst=(x,y,c='✨')=>{for(let i=0;i<9;i++){const a=i*.7;fly(c,[[x,y,0,.3],[x+Math.cos(a)*55,y+Math.sin(a)*45,180,1,0]],900,18)}};
+const eyes=(x,y)=>S.querySelectorAll('.c1 .pup').forEach(p=>p.style.transform=`translate(${x}px,${y}px)`);
+const glare=(t,when)=>at(when,()=>{eyes(5,1);mv(Bh,[[0],[0,4,6],[0,4,6],[0]],1500);say(92,t)});
+const G=[
+ ['จิ้มแก้ม',()=>{mv(W,[[0],[-62,0,-8],[-62,0,-8],[0]],2600);at(600,()=>mv(Wp,[[0],[-22,-58],[-8,-45],[-22,-58],[0]],1200));at(900,()=>{mv(Bh,[[0],[-9,0,-9],[0],[-9,0,-9],[0]],900);say(230,'จึ้ก จึ้ก~')});glare('...',1700)}],
+ ['งับหาง',()=>{mv(W,[[0],[-40,18,-18],[-40,18,-18],[0]],2600);at(800,()=>{say(200,'งั่ม!');mv(Bt,[[0,0,0],[0,0,-30],[0,0,30],[0,0,-30],[0]],700);mv(B,[[0],[0,-38],[0]],500);burst(30,115,'💢')});glare('หางเค้านะ',1500)}],
+ ['กระโดดข้ามหัว',()=>{mv(W,[[0],[0,12,0,1.15,.8],[-90,-135,-180],[-178,-135,-360],[-210,0,-360],[-210,0,-360],[-90,-135,-180],[0,0,0]],3400);at(700,()=>{eyes(0,-3);say(180,'วี้ดดด!')});glare('เวียนหัว',2500)}],
+ ['ปาไหมพรม',()=>{mv(Wp,[[0],[18,-35],[-35,-50],[0]],900);at(400,()=>fly('🧶',[[235,90],[170,-20,360],[92,45,720],[60,-10,900],[-20,170,1200,1,0]],1500,34));at(1050,()=>{mv(Bh,[[0],[0,14,0,1.1,.85],[0]],400);burst(92,35,'⭐')});at(1300,()=>say(268,'โดนแล้ว 555'));glare('หืมม',1700)}],
+ ['ขโมยปลา',()=>{const fish=fly('🐟',[[92,148],[92,148]],900,34);at(700,()=>mv(W,[[0],[-88,0,-6],[-88,0,-6],[0],[0]],2400));at(1400,()=>{fish.remove();fly('🐟',[[92,148],[180,110,-30],[268,98,10],[268,98,-10],[268,98,0,0,0]],1900,34);say(268,'ของเค้า!')});glare('ปลาเรา...',1900)}],
+ ['แบร่!',()=>{mv(W,[[0],[-20,45,0,.8],[-20,45,0,.8],[-75,-10,-12,1.18],[0]],2500);at(1500,()=>{say(190,'แบร่!!',900);mv(B,[[0],[-12,-70,-14],[0,0],[0,-12],[0]],800);eyes(0,0);burst(92,60,'❗')});glare('ตกใจหมด',2600)}],
+ ['อ้อนขอกอด',()=>{mv(W,[[0],[-70,0,-14],[-76,0,-18],[-70,0,-14],[-76,0,-18],[0]],3400);mv(Wh,[[0],[-8,0,-14],[-8,4,-8],[-8,0,-14],[0]],3400);for(let i=0;i<8;i++)at(500+i*220,()=>fly('💗',[[130+R()*60,70],[100+R()*130,-30,R()*60,1.3,0]],1300,20));at(900,()=>say(220,'กอดหน่อยย'));at(2100,()=>{say(92,'ก็ได้...');mv(Bh,[[0],[7,3,10],[7,3,10],[0]],1400)})}],
+ ['ไล่ผีเสื้อ',()=>{fly('🦋',[[380,20],[260,-25,-15],[180,40,15],[280,10,-10],[92,82,0],[92,82,10],[-30,-40,-20,1,0]],3900,30);mv(W,[[0],[10,-50,12],[-55,0],[-10,-65,-12],[-30,0],[0]],2500);at(2500,()=>{eyes(0,4);say(92,'...บนจมูก',1200)});at(2700,()=>say(268,'อย่าขยับ!',1000))}],
+ ['เต้นกวน',()=>{const w=[[0],[-18,-22,-20],[0],[18,-22,20],[0]];mv(W,w,800,{iterations:4});mv(Wt,[[0,0,-30],[0,0,45],[0,0,-30]],400,{iterations:8});for(let i=0;i<10;i++)at(i*280,()=>fly(i%2?'🎵':'🎶',[[268,30],[190+R()*170,-45,R()*40-20,1.2,0]],1200,22));at(900,()=>say(268,'ลั้ลลา~'));glare('หนวกหู',2000);at(2400,()=>mv(Bt,[[0],[0,0,25],[0]],500,{iterations:2}))}],
+ ['สวมมงกุฎ',()=>{mv(W,[[0],[-95,-55,-12],[-95,-55,-12],[0]],2200);at(500,()=>fly('👑',[[175,-30],[92,30,-360],[92,34],[92,30],[92,30,0,1,1],[92,-60,40,1,0]],3300,40));at(1200,()=>{burst(92,28);say(268,'ราชาแมวว')});at(2100,()=>{say(92,'ก็ดีนะ');eyes(0,-2);mv(Bh,[[0],[0,-5,-5],[0]],900)})}]
+];
+const stop=()=>{T.forEach(clearTimeout);run.forEach(a=>a.cancel());fx.forEach(g=>g.remove());T=[];run=[];fx=[];busy=false;eyes(0,0)};
+let bag=[],next;
+const play=i=>{if(busy||S.matches('.hide,.yes,.no'))return false;
+ if(i===undefined){if(!bag.length)bag=G.map((_,k)=>k).sort(()=>R()-.5);i=bag.pop()}
+ stop();busy=true;G[i][1]();T.push(setTimeout(stop,4100));return true};
+const loop=d=>next=setTimeout(()=>{if(A.style.display==='none'){if(A.dataset.gone)return stop()}else if(!document.hidden&&!A.classList.contains('still'))play();loop(5200)},d);
+W.addEventListener('click',()=>play());
+document.getElementById('ap').addEventListener('focus',stop);
+const say0=CATS.say;CATS.say=k=>{stop();say0(k);if(k==='yes')A.dataset.gone=1};
+CATS.play=play;CATS.stop=stop;loop(1800);
+})();
 </script>
 </body>
 </html>
